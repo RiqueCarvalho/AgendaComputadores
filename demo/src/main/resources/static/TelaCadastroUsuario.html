@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Educare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #1a1c2c; /* Cor de fundo escura da imagem */
+        }
+        .bg-gradient-blue {
+            background: radial-gradient(circle, #3b82f6 0%, #1e3a8a 100%);
+        }
+        .shape-divider {
+            border-radius: 0 50% 50% 0 / 0 100% 100% 0;
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white w-full max-auto max-w-4xl flex flex-col md:flex-row shadow-2xl overflow-hidden rounded-lg min-h-[500px]">
+        
+        <div class="bg-gradient-blue w-full md:w-1/2 flex items-center justify-center p-8 relative shape-divider">
+            <div class="text-center">
+                <img src="https://i.imgur.com/your-owl-image.png" alt="Mascote Educare" class="w-48 h-48 object-contain">
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 p-10 flex flex-col justify-center">
+            <div class="text-right mb-6">
+                <h1 class="text-3xl font-bold text-blue-900 leading-none">BEM-VINDO</h1>
+                <h2 class="text-2xl text-blue-400 font-light italic">Educare</h2>
+                <p class="text-[10px] text-gray-500 uppercase tracking-tighter">sistema educacional de computadores</p>
+            </div>
+
+            <div class="flex justify-end mb-8">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Logo_Governo_do_Estado_de_S%C3%A3o_Paulo.svg" alt="SP" class="h-8">
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-blue-900 font-semibold mb-1 ml-1 text-sm">RG</label>
+                    <input type="text" id="rg" placeholder="Digite seu RG" 
+                        class="w-full p-3 bg-gray-100 border-none rounded-md focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-blue-900 font-semibold mb-1 ml-1 text-sm">Senha</label>
+                    <input type="password" id="senha" placeholder="****" 
+                        class="w-full p-3 bg-gray-100 border-none rounded-md focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" 
+                        class="w-32 float-right bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-md shadow-lg transition-colors">
+                        Acessar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const rg = document.getElementById('rg').value;
+            const senha = document.getElementById('senha').value;
+
+            if(rg === "" || senha === "") {
+                alert("Por favor, preencha todos os campos.");
+                return;
+            }
+
+            // Lógica de exemplo para o TCC
+            console.log("Tentativa de login com RG:", rg);
+            
+            // Aqui você faria a chamada para o Back-end (Node.js, PHP, etc)
+            alert("Enviando dados para validação...");
+        });
+    </script>
+</body>
+</html>
