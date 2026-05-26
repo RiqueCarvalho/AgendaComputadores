@@ -1,0 +1,243 @@
+/* Importação de fonte limpa e profissional */
+@import url('googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #113871 0%, #2c5999 35%, #f4f8fc 75%, #ffffff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+}
+
+.logosp {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    /* mantém proporção da logo */
+
+    position: static;
+    /* gruda na tela, não some no scroll */
+    top: 16px;
+    /* distância do topo */
+    right: 16px;
+    /* distância da direita */
+    left: 900px;
+    z-index: 9999;
+    /* fica na frente de tudo */
+}
+
+.grid-container {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.main-title {
+    grid-column: 1 / -1;
+    border-left: 6px solid #ffffff;
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.main-title h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.main-title p {
+    font-size: 1rem;
+    color: #e2e8f0;
+    font-weight: 400;
+}
+
+.card {
+    background-color: #113871;
+    border: 1.5px solid #0a2246;
+    border-radius: 8px;
+    padding: 30px;
+    color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.3), 0 8px 8px -5px rgba(0, 0, 0, 0.2);
+    border-color: #38bdf8;
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.card ul {
+    list-style: none;
+}
+
+.card li {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 20px;
+    color: #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    padding-bottom: 8px;
+}
+
+.card li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    color: #38bdf8;
+    font-size: 0.75rem;
+    top: 3px;
+}
+
+/* INPUT EDITÁVEL PARA NÚMEROS DE COMPUTADORES */
+.badge-input {
+    background-color: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    width: 55px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.badge-input:focus {
+    background-color: rgba(56, 189, 248, 0.3);
+    border-color: #38bdf8;
+    box-shadow: 0 0 5px rgba(56, 189, 248, 0.5);
+}
+
+/* Remove as setas padrão do campo numérico */
+.badge-input::-webkit-outer-spin-button,
+.badge-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ESTILO DO BOTÃO DE RESERVA */
+.option-card {
+    justify-content: space-between;
+    /* Garante que o botão fique na parte inferior do card */
+}
+
+.btn-reserva {
+    display: block;
+    text-align: center;
+    background-color: #38bdf8;
+    color: #113871;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-reserva:hover {
+    background-color: #ffffff;
+    color: #113871;
+}
+
+.btn-reserva:active {
+    transform: scale(0.98);
+}
+
+.horarios {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 15px 0;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.15);
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #f1f5f9;
+}
+
+.card strong {
+    color: #38bdf8;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+footer.full-width {
+    text-align: center;
+    padding: 25px;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 8px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+footer.full-width p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .main-title,
+    .card,
+    .full-width {
+        grid-column: span 1;
+    }
+}
