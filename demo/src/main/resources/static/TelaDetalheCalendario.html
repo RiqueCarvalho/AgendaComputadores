@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Agendamento - Escola SP</title>
-<link rel="stylesheet" href="TelaCalendario.css">
+    <link rel="stylesheet">
     <style>
         /* ================= CSS UNIFICADO ================= */
         * {
@@ -140,7 +140,7 @@
             letter-spacing: 1px;
         }
 
-        /* Brasão da Escola */
+        /* Brasão da Escola Ajustado */
         .school-seal {
             position: absolute;
             right: 40px;
@@ -189,7 +189,6 @@
             text-transform: uppercase;
         }
 
-        /* Dias normais da semana */
         .day {
             background-color: var(--card-bg);
             border-radius: 8px;
@@ -214,19 +213,18 @@
             color: var(--text-dark);
         }
 
-        /* Estilo para dias de fora do mês */
         .out-month {
             opacity: 0.3;
             cursor: default;
             pointer-events: none;
         }
 
-        /* BLOQUEIO DO FIM DE SEMANA: Desativa cliques e muda visual */
+        /* BLOQUEIO DO FIM DE SEMANA */
         .weekend {
-            background-color: #e2e8f0 !important; /* Cinza claro */
+            background-color: #e2e8f0 !important;
             opacity: 0.6;
-            cursor: not-allowed !important; /* Mostra ícone de bloqueado */
-            pointer-events: none; /* Impossibilita o clique */
+            cursor: not-allowed !important;
+            pointer-events: none;
         }
 
         .weekend .day-number {
@@ -433,7 +431,7 @@
 
     <div class="school-seal">
         <div class="owl-icon">🦉</div>
-        <div class="seal-text">Escola Estadual<br>Profª Claudomira<br>Aparecida José da Silva</div>
+        <div class="seal-text">Escola Estadual<br>Profª Claudirene<br>Aparecida José da Silva</div>
     </div>
 
     <div class="calendar-grid" id="calendarGrid"></div>
@@ -576,7 +574,6 @@
         
         if (isOutMonth) card.classList.add('out-month');
         
-        // Identifica se é Domingo (0) ou Sábado (6)
         const isWeekend = (diaSemanaIndex === 0 || diaSemanaIndex === 6);
         if (isWeekend) card.classList.add('weekend');
 
@@ -610,7 +607,6 @@
                     card.appendChild(row);
                 });
             }
-            // Só adiciona o evento de clique se NÃO for fim de semana
             card.addEventListener('click', () => verDetalhesDoDia(num, month, year));
         }
         calendarGrid.appendChild(card);
