@@ -37,27 +37,44 @@
   </main>
 
   <script>
-    async function carregarAvisos() {
-      const response = await fetch('http://localhost:8080/api/avisos');
-      const avisos = await response.json();
-      const grid = document.getElementById('grid-avisos');
 
-      grid.innerHTML = avisos.map(aviso => `
+    function carregarAvisos() {
+    
+        const avisos = JSON.parse(localStorage.getItem("avisos")) || [];
+    
+        const grid = document.getElementById("grid-avisos");
+    
+        if (avisos.length === 0) {
+    
+            grid.innerHTML = "<p>Nenhum aviso cadastrado.</p>";
+    
+            return;
+        }
+    
+        grid.innerHTML = avisos.map(aviso => `
+    
             <div class="card">
+    
                 <div class="card-img-wrap">
-                    <img src="${aviso.imagemUrl}" alt="${aviso.titulo}" />
+    
+                    <img src="${aviso.imagem}" alt="Aviso">
+    
                 </div>
+    
                 <div class="card-body">
-                    <p><strong>${aviso.titulo}:</strong></p>
+    
                     <p>${aviso.conteudo}</p>
+    
                 </div>
+    
             </div>
+    
         `).join('');
     }
-
-    // Carrega os avisos assim que a página abre
+    
     window.onload = carregarAvisos;
-  </script>
+    
+    </script>
 </body>
 
 </html>

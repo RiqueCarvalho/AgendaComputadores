@@ -21,7 +21,7 @@ body {
 
     overflow: hidden;
 
-    background-image: url("Comunicados ADM.png");
+    background-image: url("/demo/src/main/resources/static/imagens/Comunicados\ ADM.png");
 
     background-size: 100% 100%;
 
