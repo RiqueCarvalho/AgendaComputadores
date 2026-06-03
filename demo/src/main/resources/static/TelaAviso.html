@@ -1,80 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comunicados - Escola Estadual</title>
-  <link rel="stylesheet" href="TelaAviso.css" />
+    <meta charset="UTF-8">
+    <title>Comunicados</title>
+    <link rel="stylesheet" href="TelaAviso.css">
 </head>
-
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div class="logo-wrap">
-        <img src="imagens/IMG-20260422-WA0002(1).png" alt="Logo Escola" class="logo" />
-      </div>
-      <h1 class="titulo">Comunicados</h1>
-      <button class="menu-btn" aria-label="Menu">
-    </div>
-    <div class="header-wave"></div>
-  </header>
+<div class="container">
 
-  <main>
-    <div class="cards-grid" id="grid-avisos">
-      <!-- Os avisos do banco vão aparecer aqui -->
-    </div>
+    <div id="avisosContainer" class="avisos-container"></div>
 
-    <!-- Botão Voltar (mantenha fora da grid para não sumir) -->
-    <div class="center-col">
-      <a href="index.html" class="btn-voltar">Voltar</a>
-    </div>
+</div>
 
-    <div class="footer-logo">
-      <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo do Estado de São Paulo" />
-    </div>
-  </main>
+<!-- Modal -->
+<div class="modal-imagem" id="modalImagem">
 
-  <script>
+    <span class="fechar-modal" onclick="fecharImagem()">
+        ✖
+    </span>
 
-    function carregarAvisos() {
-    
-        const avisos = JSON.parse(localStorage.getItem("avisos")) || [];
-    
-        const grid = document.getElementById("grid-avisos");
-    
-        if (avisos.length === 0) {
-    
-            grid.innerHTML = "<p>Nenhum aviso cadastrado.</p>";
-    
-            return;
-        }
-    
-        grid.innerHTML = avisos.map(aviso => `
-    
-            <div class="card">
-    
-                <div class="card-img-wrap">
-    
-                    <img src="${aviso.imagem}" alt="Aviso">
-    
-                </div>
-    
-                <div class="card-body">
-    
-                    <p>${aviso.conteudo}</p>
-    
-                </div>
-    
-            </div>
-    
-        `).join('');
-    }
-    
-    window.onload = carregarAvisos;
-    
-    </script>
+    <img id="imagemExpandida">
+
+</div>
+
+<script src="avisos.js"></script>
+
 </body>
-
 </html>

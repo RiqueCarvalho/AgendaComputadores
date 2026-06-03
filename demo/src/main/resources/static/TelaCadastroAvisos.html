@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +7,13 @@
 
     <link rel="stylesheet" href="TelaCadastroAvisos.css">
 </head>
-
 <body>
 
     <div class="container">
 
+    
+
+        <!-- Área dos avisos -->
         <div class="avisos-container" id="avisosContainer">
 
             <!-- Card adicionar -->
@@ -20,9 +21,16 @@
 
                 <h2>Adicionar comunicado</h2>
 
-                <input type="file" id="imagemInput" accept="image/*">
+                <input
+    type="file"
+    id="imagemInput"
+    accept="image/*"
+>
 
-                <textarea id="textoInput" placeholder="Digite o aviso..."></textarea>
+                <textarea
+                    id="textoInput"
+                    placeholder="Digite o aviso..."
+                ></textarea>
 
                 <button onclick="adicionarAviso()">
                     Adicionar
@@ -34,8 +42,18 @@
 
     </div>
 
-    <script src="avisos.js"></script>
+    <!-- Modal da imagem -->
+<div class="modal-imagem" id="modalImagem">
+
+    <span class="fechar-modal" onclick="fecharImagem()">
+        ✖
+    </span>
+
+    <img id="imagemExpandida">
+
+</div>
+
+    <script src="TelaCadastroAvisos.js"></script>
 
 </body>
-
 </html>

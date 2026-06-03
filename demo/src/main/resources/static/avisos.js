@@ -1,52 +1,54 @@
-function adicionarAviso() {
+const avisos =
+    JSON.parse(localStorage.getItem("avisos")) || [];
 
-    const texto = document.getElementById("textoInput").value;
+const container =
+    document.getElementById("avisosContainer");
 
-    const imagemInput = document.getElementById("imagemInput");
+function renderizarAvisos() {
 
-    const arquivo = imagemInput.files[0];
+    container.innerHTML = "";
 
-    if (!texto || !arquivo) {
+    avisos.slice(-3).forEach(aviso => {
 
-        alert("Preencha todos os campos!");
+        const card = document.createElement("div");
 
-        return;
-    }
+        card.className = "card";
 
-    const reader = new FileReader();
+        card.innerHTML = `
 
-    reader.onload = function (e) {
+            ${aviso.imagem ? `
+            <img
+                src="${aviso.imagem}"
+                onclick="abrirImagem('${aviso.imagem}')">
+            ` : ""}
 
-        const imagemBase64 = e.target.result;
+            <p>${aviso.texto.replace(/\n/g,"<br>")}</p>
 
-        const aviso = {
+            <div class="horario-aviso">
+                ${aviso.horario || ""}
+            </div>
+        `;
 
-            conteudo: texto,
-
-            imagem: imagemBase64
-
-        };
-
-        let avisos = JSON.parse(localStorage.getItem("avisos")) || [];
-
-        // adiciona o novo aviso
-        avisos.push(aviso);
-
-        // se passar de 3, remove o mais antigo
-        if (avisos.length > 3) {
-
-            avisos.shift();
-
-        }
-
-        localStorage.setItem("avisos", JSON.stringify(avisos));
-
-        alert("Aviso adicionado com sucesso!");
-
-        document.getElementById("textoInput").value = "";
-
-        imagemInput.value = "";
-    };
-
-    reader.readAsDataURL(arquivo);
+        container.appendChild(card);
+    });
 }
+
+function abrirImagem(src){
+
+    document.getElementById(
+        "imagemExpandida"
+    ).src = src;
+
+    document.getElementById(
+        "modalImagem"
+    ).style.display = "flex";
+}
+
+function fecharImagem(){
+
+    document.getElementById(
+        "modalImagem"
+    ).style.display = "none";
+}
+
+renderizarAvisos();

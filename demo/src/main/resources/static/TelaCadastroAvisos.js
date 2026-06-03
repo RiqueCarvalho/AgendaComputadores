@@ -39,22 +39,21 @@ function renderizarAvisos() {
         if (aviso.texto) {
             conteudo += `
     <p>${aviso.texto.replace(/\n/g, "<br>")}</p>
-
     
 `;
         }
 
         card.innerHTML = `
-        ${conteudo}
-    
-        <button class="btn-excluir" onclick="excluirAviso(${avisos.indexOf(aviso)})">
-            Excluir
-        </button>
-    
-        <div class="horario-aviso">
-            ${aviso.horario}
-        </div>
-    `;
+    ${conteudo}
+
+    <button class="btn-excluir" onclick="excluirAviso(${avisos.indexOf(aviso)})">
+        Excluir
+    </button>
+
+    <div class="horario-aviso">
+        ${aviso.horario}
+    </div>
+`;
 
         avisosContainer.insertBefore(
             card,
@@ -82,24 +81,24 @@ function adicionarAviso() {
 
         const agora = new Date();
 
-        const horario = agora.toLocaleString("pt-BR", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+const horario = agora.toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+});
 
-        const novoAviso = {
-            imagem: imagemBase64,
-            texto: texto,
-            horario: horario
-        };
+const novoAviso = {
+    imagem: imagemBase64,
+    texto: texto,
+    horario: horario
+};
 
         avisos.push(novoAviso);
 
-        // Mantém apenas os últimos 2
-        avisos = avisos.slice(-2);
+        // Mantém apenas os últimos 3
+        avisos = avisos.slice(-3);
 
         localStorage.setItem("avisos", JSON.stringify(avisos));
 
@@ -116,11 +115,11 @@ function adicionarAviso() {
 
         const reader = new FileReader();
 
-        reader.onload = function (evento) {
+        reader.onload = function(evento) {
 
             const img = new Image();
 
-            img.onload = function () {
+            img.onload = function() {
 
                 // Canvas para reduzir tamanho
                 const canvas = document.createElement("canvas");
@@ -181,21 +180,21 @@ function fecharImagem() {
 }
 
 // Fecha clicando fora da imagem
-document.getElementById("modalImagem").addEventListener("click", function (evento) {
+document.getElementById("modalImagem").addEventListener("click", function(evento){
 
-    if (evento.target.id === "modalImagem") {
+    if(evento.target.id === "modalImagem"){
         fecharImagem();
     }
 
 });
 
-function excluirAviso(indice) {
+function excluirAviso(indice){
 
     const confirmar = confirm(
         "Deseja realmente excluir este aviso?"
     );
 
-    if (!confirmar) {
+    if(!confirmar){
         return;
     }
 
