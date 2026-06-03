@@ -1,42 +1,705 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horários da Sala</title>
-    <link rel="stylesheet" href="TelaDetalheCalendario.css">
+    <title>Sistema de Agendamento - Escola SP</title>
+    <link rel="stylesheet">
+    <style>
+        /* ================= CSS UNIFICADO ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --sp-blue: #1b439c;
+            --bg-cream: #f4eee1;
+            --card-bg: #dce1e6;
+            --text-dark: #333;
+            --color-dom-sab: #cc5a5a;
+            
+            /* Cores dos Recursos */
+            --color-info: #e69d24;
+            --color-notebook: #7d5fff;
+            --color-celular: #2ecc71;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Detalhes Visuais de Fundo */
+        .top-blob {
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 400px;
+            height: 300px;
+            background-color: #1b439c;
+            border-radius: 0 0 100% 0;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(27,67,156,0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Seletores de Mês e Ano */
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .controls select {
+            padding: 8px 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        /* ================= TELA 1: CALENDÁRIO ================= */
+        .container-calendar {
+            width: 100%;
+            max-width: 1150px;
+            background-color: var(--bg-cream);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: block;
+            position: relative;
+        }
+
+        .header-blue {
+            background-color: var(--sp-blue);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .menu-icon-sp {
+            cursor: pointer;
+        }
+
+        .menu-icon-sp span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: #fff;
+            margin: 5px 0;
+            border-radius: 2px;
+        }
+
+        .title-area {
+            padding: 25px 40px 10px 40px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        h2 {
+            color: #2b3e51;
+            font-size: 36px;
+            margin: 5px 0 20px 0;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* Brasão da Escola Ajustado */
+        .school-seal {
+            position: absolute;
+            right: 40px;
+            top: 210px;
+            width: 110px;
+            height: 110px;
+            border: 2px solid #2b3e51;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5px;
+            color: #2b3e51;
+            background-color: transparent;
+        }
+
+        .school-seal .owl-icon {
+            font-size: 28px;
+            margin-bottom: 2px;
+        }
+
+        .school-seal .seal-text {
+            font-size: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            padding: 0 180px 40px 40px;
+        }
+
+        .weekday {
+            background-color: #6a89cc;
+            color: white;
+            text-align: center;
+            padding: 6px 0;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .day {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            min-height: 100px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .day:not(.out-month):not(.weekend):hover {
+            background-color: #cfd6dc;
+            transform: scale(1.02);
+        }
+
+        .day-number {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .out-month {
+            opacity: 0.3;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* BLOQUEIO DO FIM DE SEMANA */
+        .weekend {
+            background-color: #e2e8f0 !important;
+            opacity: 0.6;
+            cursor: not-allowed !important;
+            pointer-events: none;
+        }
+
+        .weekend .day-number {
+            color: var(--color-dom-sab);
+        }
+
+        .reservation-row {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 4px;
+            padding: 2px 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 11px;
+        }
+
+        .reservation-meta {
+            font-size: 11px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        .bar-group {
+            display: flex;
+            gap: 3px;
+        }
+
+        .bar {
+            height: 5px;
+            flex: 1;
+            border-radius: 4px;
+        }
+
+        .bar.notebook { background-color: var(--color-notebook); }
+        .bar.informatica { background-color: var(--color-info); }
+        .bar.celular { background-color: var(--color-celular); }
+
+        .footer-area {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 180px 30px 40px;
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 12px;
+            border-radius: 4px;
+        }
+
+        /* ================= TELA 2: FORMULÁRIO CENTRAL ================= */
+        .container-card-view {
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            display: none;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .card h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .card .card-date-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .schedule-list {
+            text-align: left;
+            display: block;
+            margin-bottom: 25px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .schedule-item:last-child { border-bottom: none; }
+
+        .btn-remove-inline {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .form-box {
+            text-align: left;
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 14px; margin-bottom: 5px; font-weight: bold; color: #475569; }
+        .form-group input[type="text"], .form-group select {
+            width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+        }
+        .checkbox-group { display: flex; gap: 15px; margin-top: 8px; }
+
+        .actions-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-add {
+            background-color: var(--sp-blue);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .btn-voltar {
+            background-color: #22c55e;
+            color: black;
+            border: none;
+            padding: 12px 60px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s;
+            font-weight: bold;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-voltar:hover { background-color: #16a34a; }
+    </style>
 </head>
 <body>
 
-    <div class="top-blob"></div>
+<div class="top-blob"></div>
 
-    <div class="menu-icon">
-        <span></span>
-        <span></span>
-        <span></span>
+<div class="controls" id="globalControls">
+    <select id="monthSelect"></select>
+    <select id="yearSelect"></select>
+</div>
+
+<div class="container-calendar" id="calendarView">
+    <div class="header-blue">
+        <div class="logo-placeholder">
+            GOVERNO DO ESTADO<br>
+            <span style="font-size: 20px; font-weight: 900;">SÃO PAULO</span>
+        </div>
+        <div class="menu-icon-sp"><span></span><span></span><span></span></div>
     </div>
 
-    <main class="container">
-        <div class="card">
-            <h2>Quarta-Feira: 22/04/2026</h2>
-            
-            <div class="schedule-list">
-                <p>07:00 - 07:50 = 3ºDS / Professor(A): Maycon Teixeira</p>
-                <p>07:50 - 08:40 = 1D/ Professor(A): taina silva</p>
-                <p>08:40 - 09:30 = Vago</p>
-                <p>09:30 - 10:20 = 1D/ Professor(A): Taina Silva</p>
-                <p>10:20 - 11:30 = Vago</p>
-                <p>11:30 - 12:20 = Vago</p>
+    <div class="title-area">
+        <p class="subtitle">Calendário de reservas</p>
+        <h2 id="calendarTitle">Setembro 2026</h2>
+    </div>
+
+    <div class="school-seal">
+        <div class="owl-icon">🦉</div>
+        <div class="seal-text">Escola Estadual<br>Profª Claudirene<br>Aparecida José da Silva</div>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+    <div class="footer-area">
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: var(--color-info);"></div>
+                <span>informática</span>
             </div>
-
-            <button class="btn-voltar">Voltar</button>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: var(--color-notebook);"></div>
+                <span>Notebook</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: var(--color-celular);"></div>
+                <span>Celular</span>
+            </div>
         </div>
-    </main>
+    </div>
+</div>
 
-    <footer class="footer-logos">
-        <img src="46a55ed3e06317553ee3d53acfed8ce6.png" alt="Governo de SP" class="logo-sp">
-        <img src="WhatsApp Image 2026-05-06 at 10.18.11.png" alt="Logo da Escola" class="logo-escola">
-    </footer>
+<div class="container-card-view" id="cardDetailsView">
+    <div class="card">
+        <h2>Agendamentos do Dia</h2>
+        <div class="card-date-subtitle" id="selectedDateLabel">01 de Setembro de 2026</div>
 
+        <div class="schedule-list" id="daySchedulesList"></div>
+
+        <div class="form-box">
+            <div class="form-group">
+                <label>Nome da Turma:</label>
+                <input type="text" id="inputClass" placeholder="Ex: 3ºA, 1ºB">
+            </div>
+            <div class="form-group">
+                <label>Horário / Aula:</label>
+                <select id="selectHorario">
+                    <option value="1ª Aula (07:00 - 07:45)">1ª Aula (07:00 - 07:45)</option>
+                    <option value="2ª Aula (07:45 - 08:30)">2ª Aula (07:45 - 08:30)</option>
+                    <option value="3ª Aula (08:30 - 09:15)">3ª Aula (08:30 - 09:15)</option>
+                    <option value="4ª Aula (09:30 - 10:15)">4ª Aula (09:30 - 10:15)</option>
+                    <option value="5ª Aula (10:15 - 11:00)">5ª Aula (10:15 - 11:00)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Recursos Necessários:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="checkInformatica"> Informática</label>
+                    <label><input type="checkbox" id="checkNotebook"> Notebook</label>
+                    <label><input type="checkbox" id="checkCelular"> Celular</label>
+                </div>
+            </div>
+            <button class="btn-add" id="btnSaveReservation">Adicionar Novo Horário</button>
+        </div>
+
+        <div class="actions-layout">
+            <button class="btn-voltar" id="btnBackToCalendar">VOLTAR</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let dbReservas = {
+        "2026-8-1": [{ class: "3ºA", horario: "1ª Aula (07:00 - 07:45)", types: ["notebook"] }],
+        "2026-8-2": [{ class: "3ºC", horario: "1ª Aula (07:00 - 07:45)", types: ["informatica", "notebook"] }],
+        "2026-8-7": [{ class: "2ºC", horario: "1ª Aula (07:00 - 07:45)", types: ["notebook"] }],
+        "2026-8-8": [{ class: "1ºA", horario: "1ª Aula (07:00 - 07:45)", types: ["informatica"] }],
+        "2026-8-11": [{ class: "3ºVD", horario: "1ª Aula (07:00 - 07:45)", types: ["notebook"] }],
+        "2026-8-17": [{ class: "1ºB", horario: "1ª Aula (07:00 - 07:45)", types: ["informatica"] }],
+        "2026-8-21": [{ class: "3ºADM", horario: "1ª Aula (07:00 - 07:45)", types: ["informatica"] }]
+    };
+
+    const meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+    const diasSemana = ["Dom.", "Seg.", "Ter.", "Qua.", "Qui.", "Sex.", "Sab."];
+    let dataSelecionadaChave = "";
+
+    const monthSelect = document.getElementById('monthSelect');
+    const yearSelect = document.getElementById('yearSelect');
+    const calendarTitle = document.getElementById('calendarTitle');
+    const calendarGrid = document.getElementById('calendarGrid');
+    
+    const calendarView = document.getElementById('calendarView');
+    const cardDetailsView = document.getElementById('cardDetailsView');
+    const globalControls = document.getElementById('globalControls');
+    
+    const selectedDateLabel = document.getElementById('selectedDateLabel');
+    const daySchedulesList = document.getElementById('daySchedulesList');
+    
+    const inputClass = document.getElementById('inputClass');
+    const selectHorario = document.getElementById('selectHorario');
+    const checkInformatica = document.getElementById('checkInformatica');
+    const checkNotebook = document.getElementById('checkNotebook');
+    const checkCelular = document.getElementById('checkCelular');
+
+    function setupSelectors() {
+        meses.forEach((m, i) => {
+            let opt = new Option(m, i);
+            if(i === 8) opt.selected = true; 
+            monthSelect.add(opt);
+        });
+        for(let y = 2025; y <= 2030; y++) {
+            let opt = new Option(y, y);
+            if(y === 2026) opt.selected = true; 
+            yearSelect.add(opt);
+        }
+    }
+
+    function renderCalendar(month, year) {
+        calendarTitle.textContent = `${meses[month]} ${year}`;
+        calendarGrid.innerHTML = '';
+
+        diasSemana.forEach(dia => {
+            const el = document.createElement('div');
+            el.className = 'weekday';
+            el.textContent = dia;
+            calendarGrid.appendChild(el);
+        });
+
+        const primeiroDiaSemana = new Date(year, month, 1).getDay();
+        const totalDiasMes = new Date(year, month + 1, 0).getDate();
+        const totalDiasMesAnterior = new Date(year, month, 0).getDate();
+
+        for (let i = primeiroDiaSemana; i > 0; i--) {
+            createDayCard(totalDiasMesAnterior - i + 1, true, (primeiroDiaSemana - i) % 7);
+        }
+        for (let diaNum = 1; diaNum <= totalDiasMes; diaNum++) {
+            createDayCard(diaNum, false, (primeiroDiaSemana + diaNum - 1) % 7, month, year);
+        }
+        const totalCardsAteAgora = primeiroDiaSemana + totalDiasMes;
+        const restanteGrid = 42 - totalCardsAteAgora;
+        for (let i = 1; i <= restanteGrid; i++) {
+            createDayCard(i, true, (totalCardsAteAgora + i - 1) % 7);
+        }
+    }
+
+    function createDayCard(num, isOutMonth, diaSemanaIndex, month, year) {
+        const card = document.createElement('div');
+        card.className = 'day';
+        const displayNum = num < 10 ? `0${num}` : num;
+        
+        if (isOutMonth) card.classList.add('out-month');
+        
+        const isWeekend = (diaSemanaIndex === 0 || diaSemanaIndex === 6);
+        if (isWeekend) card.classList.add('weekend');
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'day-number';
+        numSpan.textContent = displayNum;
+        card.appendChild(numSpan);
+
+        if (!isOutMonth && !isWeekend) {
+            const chaveData = `${year}-${month}-${num}`;
+            
+            if (dbReservas[chaveData] && dbReservas[chaveData].length > 0) {
+                dbReservas[chaveData].forEach(reserva => {
+                    const row = document.createElement('div');
+                    row.className = 'reservation-row';
+
+                    const barGroup = document.createElement('div');
+                    barGroup.className = 'bar-group';
+                    reserva.types.forEach(t => {
+                        const bar = document.createElement('div');
+                        bar.className = `bar ${t}`;
+                        barGroup.appendChild(bar);
+                    });
+                    row.appendChild(barGroup);
+
+                    const meta = document.createElement('div');
+                    meta.className = 'reservation-meta';
+                    meta.textContent = reserva.class;
+                    row.appendChild(meta);
+
+                    card.appendChild(row);
+                });
+            }
+            card.addEventListener('click', () => verDetalhesDoDia(num, month, year));
+        }
+        calendarGrid.appendChild(card);
+    }
+
+    function verDetalhesDoDia(dia, mes, ano) {
+        dataSelecionadaChave = `${ano}-${mes}-${dia}`;
+        selectedDateLabel.textContent = `${dia} de ${meses[mes]} de ${ano}`;
+        
+        inputClass.value = '';
+        checkInformatica.checked = false;
+        checkNotebook.checked = false;
+        checkCelular.checked = false;
+
+        calendarView.style.display = 'none';
+        globalControls.style.display = 'none';
+        cardDetailsView.style.display = 'block';
+
+        atualizarListaSchedules();
+    }
+
+    function atualizarListaSchedules() {
+        daySchedulesList.innerHTML = '';
+        const lista = dbReservas[dataSelecionadaChave] || [];
+
+        if(lista.length === 0) {
+            daySchedulesList.innerHTML = '<p style="color:#777; text-align:center;">Nenhum agendamento para este dia.</p>';
+            return;
+        }
+
+        lista.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'schedule-item';
+            div.innerHTML = `
+                <p><strong>${item.horario.split(' ')[0]}</strong> - Turma: ${item.class} <br> <small style="color:#666;">Recursos: ${item.types.join(', ')}</small></p>
+                <button class="btn-remove-inline" onclick="removerHorario(${index})">Excluir</button>
+            `;
+            daySchedulesList.appendChild(div);
+        });
+    }
+
+    window.removerHorario = function(index) {
+        dbReservas[dataSelecionadaChave].splice(index, 1);
+        if(dbReservas[dataSelecionadaChave].length === 0) {
+            delete dbReservas[dataSelecionadaChave];
+        }
+        atualizarListaSchedules();
+        renderCalendar(parseInt(monthSelect.value), parseInt(yearSelect.value));
+    }
+
+    document.getElementById('btnSaveReservation').addEventListener('click', () => {
+        const turma = inputClass.value.trim();
+        const horario = selectHorario.value;
+        const tipos = [];
+
+        if (checkInformatica.checked) tipos.push('informatica');
+        if (checkNotebook.checked) tipos.push('notebook');
+        if (checkCelular.checked) tipos.push('celular');
+
+        if (!turma) return alert('Por favor, informe a turma.');
+        if (tipos.length === 0) return alert('Escolha pelo menos um recurso.');
+
+        if (!dbReservas[dataSelecionadaChave]) {
+            dbReservas[dataSelecionadaChave] = [];
+        }
+
+        if(dbReservas[dataSelecionadaChave].some(r => r.horario === horario)) {
+            return alert('Este horário já está reservado hoje!');
+        }
+
+        dbReservas[dataSelecionadaChave].push({ class: turma, horario: horario, types: tipos });
+        dbReservas[dataSelecionadaChave].sort((a,b) => a.horario.localeCompare(b.horario));
+
+        atualizarListaSchedules();
+        renderCalendar(parseInt(monthSelect.value), parseInt(yearSelect.value));
+        
+        inputClass.value = '';
+        checkInformatica.checked = false;
+        checkNotebook.checked = false;
+        checkCelular.checked = false;
+    });
+
+    document.getElementById('btnBackToCalendar').addEventListener('click', () => {
+        cardDetailsView.style.display = 'none';
+        calendarView.style.display = 'block';
+        globalControls.style.display = 'flex';
+    });
+
+    monthSelect.addEventListener('change', () => renderCalendar(parseInt(monthSelect.value), parseInt(yearSelect.value)));
+    yearSelect.addEventListener('change', () => renderCalendar(parseInt(yearSelect.value), parseInt(yearSelect.value)));
+
+    setupSelectors();
+    renderCalendar(8, 2026);
+</script>
 </body>
 </html>
