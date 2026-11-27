@@ -43,6 +43,7 @@
         </form>
     </main>
 
+    <script src="apiClient.js"></script>
     <script>
         const olhos = document.querySelectorAll('.olho');
         const corujaContainer = document.getElementById('coruja-trigger');
@@ -107,17 +108,7 @@
             const senha = document.querySelectorAll('input')[1].value;
 
             try {
-                const response = await fetch('/api/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ rg, senha })
-                });
-
-                if (!response.ok) {
-                    throw new Error('Erro ao comunicar com o servidor.');
-                }
-
-                const resultado = await response.json();
+                const resultado = await AgendaApi.login(rg, senha);
 
                 if (resultado.status === "sucesso") {
                     alert("Bem-vindo! Perfil: " + resultado.cargo);

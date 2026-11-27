@@ -31,11 +31,7 @@ function parseDataHoraBR(dataStr, horaStr) {
 
 async function carregarReservas() {
     try {
-        const res = await fetch(API_AGENDAMENTOS);
-        if (!res.ok) {
-            throw new Error("Erro ao carregar reservas");
-        }
-        agendamentos = await res.json();
+        agendamentos = await AgendaApi.listarAgendamentos();
         renderTabela(agendamentos);
     } catch (e) {
         console.error(e);
@@ -93,10 +89,7 @@ window.excluirReserva = async function (id) {
     if (!confirm("Deseja realmente excluir esta reserva?")) return;
 
     try {
-        const res = await fetch(`${API_AGENDAMENTOS}/${id}`, { method: "DELETE" });
-        if (!res.ok) {
-            throw new Error("Erro ao excluir reserva.");
-        }
+        await AgendaApi.excluirAgendamento(id);
         alert("Reserva removida!");
         await carregarReservas();
     } catch (e) {
@@ -124,19 +117,11 @@ window.editarReserva = async function (id) {
     }
 
     try {
-        const res = await fetch(`${API_AGENDAMENTOS}/${id}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                ...item,
-                nomeCompleto: novoProfessor.trim() || item.nomeCompleto,
-                dataHora: novaDataHora
-            })
+        await AgendaApi.atualizarAgendamento(id, {
+            ...item,
+            nomeCompleto: novoProfessor.trim() || item.nomeCompleto,
+            dataHora: novaDataHora
         });
-
-        if (!res.ok) {
-            throw new Error("Erro ao atualizar reserva.");
-        }
 
         alert("Dados editados!");
         await carregarReservas();

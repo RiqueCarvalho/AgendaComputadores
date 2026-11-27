@@ -38,27 +38,11 @@ form.addEventListener('submit', async (event) => {
     };
 
     try {
-        const response = await fetch('/api/agendamentos', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(agendamento)
-        });
-
-        if (response.ok) {
-            alert('Agendamento realizado com sucesso!');
-            form.reset();
-        } else {
-            let msg = 'Erro ao agendar. Verifique os dados informados.';
-            try {
-                const err = await response.json();
-                if (err.mensagem) msg = err.mensagem;
-            } catch (_) {}
-            alert(msg);
-        }
+        await AgendaApi.criarAgendamento(agendamento);
+        alert('Agendamento realizado com sucesso!');
+        form.reset();
     } catch (error) {
         console.error('Erro na requisição:', error);
-        alert('Erro de conexão com o servidor.');
+        alert(error.message || 'Erro ao agendar. Verifique os dados informados.');
     }
 });

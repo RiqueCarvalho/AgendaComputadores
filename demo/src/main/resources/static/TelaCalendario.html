@@ -110,6 +110,7 @@
 
     </main>
 
+    <script src="apiClient.js"></script>
     <script>
 
         const monthNames = [
@@ -148,11 +149,7 @@
 
         async function loadReservations() {
             try {
-                const res = await fetch("/api/agendamentos");
-                if (!res.ok) {
-                    throw new Error("Falha ao buscar agendamentos");
-                }
-                const lista = await res.json();
+                const lista = await AgendaApi.listarAgendamentos();
                 const grouped = {};
 
                 lista.forEach(item => {
@@ -173,7 +170,7 @@
             } catch (err) {
                 console.error("Erro ao carregar agendamentos:", err);
             }
-            loadReservations();
+            renderCalendar(currentYear, currentMonth);
         }
 
         const calendar = document.getElementById("calendar");
@@ -432,6 +429,7 @@
             .querySelectorAll(".reveal")
             .forEach(el => observer.observe(el));
 
+        renderCalendar(currentYear, currentMonth);
         loadReservations();
 
     </script>

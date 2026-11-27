@@ -15,13 +15,7 @@ async function carregarProfessores() {
 
     try {
 
-        const res = await fetch(BASE_URL);
-
-        if (!res.ok) {
-            throw new Error('Status ' + res.status);
-        }
-
-        professores = await res.json();
+        professores = await AgendaApi.listarProfessores();
 
         renderTabela();
 
@@ -154,18 +148,12 @@ async function deletar(id) {
     if (!confirm('Deletar professor?'))
         return;
 
-    const res = await fetch(`${BASE_URL}/${id}`, {
-
-        method: 'DELETE'
-
-    });
-
-    if (!res.ok) {
-        alert('Erro ao deletar professor.');
-        return;
+    try {
+        await AgendaApi.deletarProfessor(id);
+        carregarProfessores();
+    } catch (e) {
+        alert(e.message || 'Erro ao deletar professor.');
     }
-
-    carregarProfessores();
 }
 
 
@@ -339,36 +327,13 @@ async function salvar(id = null) {
             document.getElementById('input-status').value
     };
 
-    const url =
-        id
-            ? `${BASE_URL}/${id}`
-            : BASE_URL;
-
-    const method =
-        id
-            ? 'PUT'
-            : 'POST';
-
-    const res = await fetch(url, {
-
-        method,
-
-        headers: {
-            'Content-Type': 'application/json'
-        },
-
-        body: JSON.stringify(body)
-
-    });
-
-    if (!res.ok) {
-        alert('Erro ao salvar professor.');
-        return;
+    try {
+        await AgendaApi.salvarProfessor(id, body);
+        fecharModal();
+        carregarProfessores();
+    } catch (e) {
+        alert(e.message || 'Erro ao salvar professor.');
     }
-
-    fecharModal();
-
-    carregarProfessores();
 }
 
 
