@@ -26,19 +26,19 @@
                     <div class="input-box">
                         <label>Nome completo</label>
                         <!-- Adicionado id="nomeCompleto" -->
-                        <input type="text" id="nomeCompleto">
+                        <input type="text" id="nomeCompleto" required>
                     </div>
 
                     <div class="input-box">
                         <label>Data e Hora</label>
                         <!-- Adicionado id="dataHora" -->
-                        <input type="datetime-local" id="dataHora">
+                        <input type="datetime-local" id="dataHora" required>
                     </div>
 
                     <div class="input-box">
                         <label>Número de Alunos</label>
                         <!-- Adicionado id="numeroAlunos" -->
-                        <input type="number" id="numeroAlunos">
+                        <input type="number" id="numeroAlunos" min="1" required>
                     </div>
 
                     <div class="input-box">
@@ -50,13 +50,18 @@
                     <div class="input-box">
                         <label>Equipamentos</label>
                         <!-- Adicionado id="equipamentos" -->
-                        <input type="text" id="equipamentos">
+                        <input type="text" id="equipamentos" list="equipamentos-list" placeholder="Informática, Notebook ou Celulares">
+                        <datalist id="equipamentos-list">
+                            <option value="Informática">
+                            <option value="Notebook">
+                            <option value="Celulares">
+                        </datalist>
                     </div>
 
                     <div class="input-box">
                         <label>Turma</label>
                         <!-- Adicionado id="turma" -->
-                        <select id="turma">
+                        <select id="turma" required>
                             <option value="">Selecione...</option>
                             <option value="6º Ano A">6º Ano A</option>
                             <option value="7º Ano A">7º Ano A</option>
@@ -68,7 +73,7 @@
                         <button type="submit" class="btn-enviar">Agendar</button>
                     </div>
                     <a href="index.html">
-                        <button class="btn-voltar">Voltar</button>
+                        <button type="button" class="btn-voltar">Voltar</button>
                     </a>
                 </div>
             </form>

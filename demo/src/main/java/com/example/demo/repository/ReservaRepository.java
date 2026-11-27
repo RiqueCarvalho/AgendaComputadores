@@ -1,6 +1,6 @@
-package repository;
+package com.example.demo.repository;
 
-import model.Reserva;
+import com.example.demo.model.Reserva;
 
 import java.util.ArrayList;
 import java.util.List;

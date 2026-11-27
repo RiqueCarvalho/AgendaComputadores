@@ -106,21 +106,29 @@
             const rg = document.querySelectorAll('input')[0].value;
             const senha = document.querySelectorAll('input')[1].value;
 
-            const response = await fetch('http://localhost:8080/api/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ rg, senha })
-            });
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ rg, senha })
+                });
 
-            const resultado = await response.json();
+                if (!response.ok) {
+                    throw new Error('Erro ao comunicar com o servidor.');
+                }
 
-            if (resultado.status === "sucesso") {
-                alert("Bem-vindo! Perfil: " + resultado.cargo);
-                window.location.href = resultado.redirect;
-            } else {
-                alert(resultado.mensagem);
-                // Opcional: faz a coruja tremer se errar a senha
-                corujaContainer.click();
+                const resultado = await response.json();
+
+                if (resultado.status === "sucesso") {
+                    alert("Bem-vindo! Perfil: " + resultado.cargo);
+                    window.location.href = resultado.redirect;
+                } else {
+                    alert(resultado.mensagem);
+                    corujaContainer.click();
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Erro de conexão com o servidor.");
             }
         });
     </script>

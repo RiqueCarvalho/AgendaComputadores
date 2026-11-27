@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:8081/api/professores';
+const BASE_URL = '/api/professores';
 
 let professores = [];
 
@@ -16,6 +16,10 @@ async function carregarProfessores() {
     try {
 
         const res = await fetch(BASE_URL);
+
+        if (!res.ok) {
+            throw new Error('Status ' + res.status);
+        }
 
         professores = await res.json();
 
@@ -133,6 +137,11 @@ function atualizarPaginacao(total = professores.length) {
             </option>
         `
     ).join('');
+
+    if (paginaAtual > totalPag) {
+        paginaAtual = totalPag;
+    }
+    sel.value = String(paginaAtual);
 }
 
 
@@ -145,11 +154,16 @@ async function deletar(id) {
     if (!confirm('Deletar professor?'))
         return;
 
-    await fetch(`${BASE_URL}/${id}`, {
+    const res = await fetch(`${BASE_URL}/${id}`, {
 
         method: 'DELETE'
 
     });
+
+    if (!res.ok) {
+        alert('Erro ao deletar professor.');
+        return;
+    }
 
     carregarProfessores();
 }
@@ -310,10 +324,16 @@ function abrirEditar(id) {
 
 async function salvar(id = null) {
 
+    const nome = document.getElementById('input-nome').value.trim();
+
+    if (!nome) {
+        alert('Informe o nome do professor.');
+        return;
+    }
+
     const body = {
 
-        nome:
-            document.getElementById('input-nome').value,
+        nome,
 
         status:
             document.getElementById('input-status').value
@@ -329,7 +349,7 @@ async function salvar(id = null) {
             ? 'PUT'
             : 'POST';
 
-    await fetch(url, {
+    const res = await fetch(url, {
 
         method,
 
@@ -340,6 +360,11 @@ async function salvar(id = null) {
         body: JSON.stringify(body)
 
     });
+
+    if (!res.ok) {
+        alert('Erro ao salvar professor.');
+        return;
+    }
 
     fecharModal();
 

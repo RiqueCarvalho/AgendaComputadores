@@ -1,7 +1,7 @@
-package controller;
+package com.example.demo.controller;
 
-import model.Reserva;
-import repository.ReservaRepository;
+import com.example.demo.model.Reserva;
+import com.example.demo.repository.ReservaRepository;
 
 public class FormularioController {
 

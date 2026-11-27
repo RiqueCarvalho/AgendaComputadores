@@ -696,7 +696,7 @@
     });
 
     monthSelect.addEventListener('change', () => renderCalendar(parseInt(monthSelect.value), parseInt(yearSelect.value)));
-    yearSelect.addEventListener('change', () => renderCalendar(parseInt(yearSelect.value), parseInt(yearSelect.value)));
+    yearSelect.addEventListener('change', () => renderCalendar(parseInt(monthSelect.value), parseInt(yearSelect.value)));
 
     setupSelectors();
     renderCalendar(8, 2026);

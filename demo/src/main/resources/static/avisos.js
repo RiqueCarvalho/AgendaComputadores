@@ -22,7 +22,7 @@ function renderizarAvisos() {
                 onclick="abrirImagem('${aviso.imagem}')">
             ` : ""}
 
-            <p>${aviso.texto.replace(/\n/g,"<br>")}</p>
+            <p>${(aviso.texto || "").replace(/\n/g,"<br>")}</p>
 
             <div class="horario-aviso">
                 ${aviso.horario || ""}
