@@ -8,7 +8,6 @@ public class TelaControleReservasController {
 
     @GetMapping("/controle-reservas")
     public String abrirTela() {
-
-        return "TelaControleReservas";
+        return "forward:/TelaControleReservas.html";
     }
 }

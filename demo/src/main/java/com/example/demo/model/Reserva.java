@@ -1,4 +1,4 @@
-package model;
+package com.example.demo.model;
 
 public class Reserva {
 
@@ -6,6 +6,9 @@ public class Reserva {
     private String professor;
     private String data;
     private String horario;
+
+    public Reserva() {
+    }
 
     public Reserva(int id, String professor, String data, String horario) {
         this.id = id;

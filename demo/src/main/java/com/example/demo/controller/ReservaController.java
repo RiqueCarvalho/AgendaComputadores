@@ -1,11 +1,11 @@
-package controller;
+package com.example.demo.controller;
 
-import model.Reserva;
-import repository.ReservaRepository;
+import com.example.demo.model.Reserva;
+import com.example.demo.repository.ReservaRepository;
 
 import java.util.List;
 
-public class ControleReservas {
+public class ReservaController {
 
     public static void main(String[] args) {
 
@@ -32,8 +32,5 @@ public class ControleReservas {
                 "25/09/2026",
                 "13:00 - 15:00"
         );
-
-        // EXEMPLO EXCLUIR
-        // repository.excluirReserva(1);
     }
 }

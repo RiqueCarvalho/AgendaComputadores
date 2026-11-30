@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Administrativo</title>
     <link rel="stylesheet" href="TelaCadastroAvisos.css">
 </head>
-
 <body>
 
     <header class="topo">
@@ -20,12 +18,16 @@
             </div>
         </div>
 
+<<<<<<< HEAD
         <a href="TelaAviso.html" class="link-publico">
             Ver página pública ↗
         </a>
     </header>
 
     <main class="conteudo">
+=======
+    
+>>>>>>> cef72665b6897e5e1f7fc9abbd548435720e4e82
 
         <section class="boas-vindas">
             <span class="etiqueta">ADMINISTRAÇÃO</span>
@@ -44,9 +46,22 @@
                     </div>
                 </div>
 
+<<<<<<< HEAD
                 <form id="formAviso">
 
                     <label for="textoInput">Mensagem do comunicado</label>
+=======
+                <input
+    type="file"
+    id="imagemInput"
+    accept="image/*"
+>
+
+                <textarea
+                    id="textoInput"
+                    placeholder="Digite o aviso..."
+                ></textarea>
+>>>>>>> cef72665b6897e5e1f7fc9abbd548435720e4e82
 
                     <textarea
                         id="textoInput"
@@ -90,12 +105,25 @@
 
     </main>
 
+<<<<<<< HEAD
     <footer>
         <span>PAINEL ADMINISTRATIVO</span>
         <span>Central de comunicados escolares</span>
     </footer>
+=======
+    <!-- Modal da imagem -->
+<div class="modal-imagem" id="modalImagem">
 
-    <script src="avisos.js"></script>
+    <span class="fechar-modal" onclick="fecharImagem()">
+        ✖
+    </span>
+
+    <img id="imagemExpandida">
+
+</div>
+>>>>>>> cef72665b6897e5e1f7fc9abbd548435720e4e82
+
+    <script src="TelaCadastroAvisos.js"></script>
 
 </body>
 </html>

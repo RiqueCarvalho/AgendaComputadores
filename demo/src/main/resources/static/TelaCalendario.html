@@ -29,6 +29,8 @@
                 <p class="subtitle">Calendário de reservas</p>
 
                 <div class="controls">
+                    <a href="index.html" class="btn nav" style="text-decoration:none;">← Menu</a>
+                    <a href="TelaFormulario.html" class="btn nav" style="text-decoration:none;">+ Nova Reserva</a>
                     <button class="btn nav" id="prevBtn">← Anterior</button>
                     <button class="btn nav" id="nextBtn">Próximo →</button>
                 </div>
@@ -108,6 +110,7 @@
 
     </main>
 
+    <script src="apiClient.js"></script>
     <script>
 
         const monthNames = [
@@ -121,67 +124,54 @@
             celulares: "Celulares"
         };
 
-        const reservations = {
+        let reservations = {};
 
-            "2026-09-02": [
-                {
-                    type: "informatica",
-                    turma: "3ºC",
-                    horario: "7:00 - 9:30",
-                    professor: "Prof. Carlos Almeida"
-                },
+        const now = new Date();
+        let currentYear = now.getFullYear();
+        let currentMonth = now.getMonth();
 
-                {
-                    type: "informatica",
-                    turma: "3ºC",
-                    horario: "9:50 - 12:20",
-                    professor: "Prof. Carlos Almeida"
-                }
-            ],
+        function inferType(equipamentos) {
+            const texto = (equipamentos || "").toLowerCase();
+            if (texto.includes("notebook") || texto.includes("chromebook")) {
+                return "notebook";
+            }
+            if (texto.includes("celular")) {
+                return "celulares";
+            }
+            return "informatica";
+        }
 
-            "2026-09-15": [
-                {
-                    type: "notebook",
-                    turma: "2ºB",
-                    horario: "13:00 - 15:00"
-                }
-            ],
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text ?? "";
+            return div.innerHTML;
+        }
 
-            "2026-09-18": [
-                {
-                    type: "celulares",
-                    turma: "1ºA",
-                    horario: "8:00 - 10:00"
-                }
-            ],
+        async function loadReservations() {
+            try {
+                const lista = await AgendaApi.listarAgendamentos();
+                const grouped = {};
 
-            "2026-09-22": [
-                {
-                    type: "informatica",
-                    turma: "2ºC",
-                    horario: "10:00 - 11:40"
-                }
-            ],
+                lista.forEach(item => {
+                    if (!item.dataHora) return;
+                    const [datePart, timePart = "00:00"] = item.dataHora.split("T");
+                    if (!grouped[datePart]) {
+                        grouped[datePart] = [];
+                    }
+                    grouped[datePart].push({
+                        type: inferType(item.equipamentos),
+                        turma: item.turma || "-",
+                        horario: timePart.slice(0, 5),
+                        professor: item.nomeCompleto || ""
+                    });
+                });
 
-            "2026-09-24": [
-                {
-                    type: "notebook",
-                    turma: "3ºA",
-                    horario: "7:30 - 9:10"
-                }
-            ],
-
-            "2026-09-29": [
-                {
-                    type: "celulares",
-                    turma: "1ºC",
-                    horario: "14:00 - 16:00"
-                }
-            ]
-        };
-
-        let currentYear = 2026;
-        let currentMonth = 8;
+                reservations = grouped;
+            } catch (err) {
+                console.error("Erro ao carregar agendamentos:", err);
+            }
+            renderCalendar(currentYear, currentMonth);
+        }
 
         const calendar = document.getElementById("calendar");
         const prevBtn = document.getElementById("prevBtn");
@@ -226,13 +216,13 @@
                 row.innerHTML = `
                     <div>
                         <span class="type-badge ${item.type}">
-                            ${typeNames[item.type]}
+                            ${typeNames[item.type] || "Informática"}
                         </span>
                     </div>
 
-                    <div>${item.turma}</div>
+                    <div title="${escapeHtml(item.professor)}">${escapeHtml(item.turma)}</div>
 
-                    <div>${item.horario}</div>
+                    <div title="${escapeHtml(item.professor)}">${escapeHtml(item.horario)}</div>
                 `;
 
                 miniBody.appendChild(row);
@@ -261,7 +251,7 @@
             const prevMonthDays =
                 new Date(year, month, 0).getDate();
 
-            const totalCells = 35;
+            const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
 
             for (let i = 0; i < totalCells; i++) {
 
@@ -440,6 +430,7 @@
             .forEach(el => observer.observe(el));
 
         renderCalendar(currentYear, currentMonth);
+        loadReservations();
 
     </script>
 
