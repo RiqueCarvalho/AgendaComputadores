@@ -1,104 +1,160 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Gestão de Reservas</title>
-  <link rel="stylesheet" href="TelaControleReservas.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare | Agendamento de Equipamentos</title>
+    <link rel="stylesheet" href="TelaControleReservas.css">
 </head>
-
 <body>
 
-  <!-- TOPO -->
-  <div class="topo">
-    <div class="azul-topo">
-      <img src="46a55ed3e06317553ee3d53acfed8ce6.png" alt="Logo Governo">
-    </div>
+    <header class="topo">
+        <div class="marca">
+            <div class="logo">E</div>
+            <div>
+                <h1>Educare</h1>
+                <p>Gestão escolar</p>
+            </div>
+        </div>
 
-    <div class="titulo">
-      <h2>Educare</h2>
-      <p>Sistema educacional de computadores</p>
-    </div>
-  </div>
+        <div class="acoes-topo">
+            <span class="identificacao">AGENDAMENTO DE EQUIPAMENTOS</span>
+            <button type="button" id="themeToggle" class="botao-tema">
+                🌙 Modo escuro
+            </button>
+        </div>
+    </header>
 
-  <!-- CONTAINER -->
-  <div class="container">
+    <main class="container">
 
-    <div class="box">
+        <section id="acesso" class="painel acesso">
+            <div class="icone-acesso">🔐</div>
+            <h2>Acesso do professor</h2>
+            <p>Insira a senha para acessar o agendamento de equipamentos.</p>
 
-      <!-- BUSCA -->
-      <div class="barra">
-        <input type="text" placeholder="Buscar">
-        <button>🔍</button>
-      </div>
+            <form id="formAcesso">
+                <label for="senhaProfessor">Senha de acesso</label>
+                <input
+                    type="password"
+                    id="senhaProfessor"
+                    placeholder="Digite sua senha"
+                    required
+                >
 
-      <!-- TABELA -->
-      <div class="tabela">
-        <table>
-          <thead>
-            <tr>
-              <th>Professores</th>
-              <th>Data do agendamento</th>
-              <th>Horário</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
+                <button type="submit" class="botao-principal">
+                    Entrar
+                </button>
 
-          <tbody>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td class="acoes">
-                <span class="btn btn-vermelho">✖</span>
-                <span class="btn btn-amarelo">✏</span>
-              </td>
-            </tr>
+                <p id="erroSenha" class="mensagem erro"></p>
+            </form>
+        </section>
 
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td class="acoes">
-                <span class="btn btn-vermelho">✖</span>
-                <span class="btn btn-amarelo">✏</span>
-              </td>
-            </tr>
+        <section id="areaReserva" hidden>
 
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td class="acoes">
-                <span class="btn btn-vermelho">✖</span>
-                <span class="btn btn-amarelo">✏</span>
-              </td>
-            </tr>
+            <div class="cabecalho-pagina">
+                <div>
+                    <span class="subtitulo">ÁREA DO PROFESSOR</span>
+                    <h2>Agendamento de equipamentos</h2>
+                    <p>Organize a utilização dos recursos disponíveis na escola.</p>
+                </div>
 
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td class="acoes">
-                <span class="btn btn-vermelho">✖</span>
-                <span class="btn btn-amarelo">✏</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+                <button type="button" id="sairProfessor" class="botao-secundario">
+                    Sair
+                </button>
+            </div>
 
-    </div>
+            <section class="painel">
+                <div class="titulo-painel">
+                    <div>
+                        <h3>Nova reserva</h3>
+                        <p>Preencha as informações para solicitar os equipamentos.</p>
+                    </div>
+                    <span class="etiqueta">Cadastro</span>
+                </div>
 
-    <div class="rodape">
-      <button class="update">Atualizar</button>
-      <a href="TelaPrincipalAdm.html">
-        <button class="btn-voltar">Voltar</button>
-      </a>
-    </div>
+                <form id="formReserva">
 
-  </div>
-  <script src="TelaControleReservas.js"></script>
+                    <div class="grade-formulario">
+                        <div class="campo">
+                            <label for="professor">Nome do professor</label>
+                            <input type="text" id="professor" placeholder="Seu nome completo" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="turma">Turma</label>
+                            <input type="text" id="turma" placeholder="Ex.: 2º A" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="equipamento">Equipamento</label>
+                            <select id="equipamento" required>
+                                <option value="">Selecione</option>
+                                <option value="Notebooks">Notebooks</option>
+                                <option value="Celulares">Celulares</option>
+                                <option value="Computadores">Computadores</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="quantidade">Quantidade</label>
+                            <input type="number" id="quantidade" min="1" placeholder="Quantidade" required>
+                            <small id="informacaoLimite">Selecione um equipamento para ver o limite.</small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="data">Data</label>
+                            <input type="date" id="data" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="horario">Horário</label>
+                            <input type="time" id="horario" required>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="necessidade">Finalidade da reserva</label>
+                            <textarea id="necessidade" rows="3" placeholder="Explique para qual atividade os equipamentos serão utilizados." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="rodape-formulario">
+                        <p id="mensagemReserva" class="mensagem"></p>
+                        <button type="submit" class="botao-principal">
+                            Confirmar reserva
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="painel">
+                <div class="titulo-painel">
+                    <div>
+                        <h3>Minhas reservas</h3>
+                        <p>Acompanhe os equipamentos que você agendou.</p>
+                    </div>
+
+                    <span class="contador" id="totalReservasProfessor">0 reservas</span>
+                </div>
+
+                <input
+                    type="search"
+                    id="buscaProfessor"
+                    class="busca"
+                    placeholder="Pesquisar por turma, equipamento ou data..."
+                >
+
+                <div id="listaProfessor" class="lista-reservas">
+                    <p class="vazio">Nenhuma reserva cadastrada.</p>
+                </div>
+            </section>
+
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Educare • Sistema de gestão escolar</p>
+    </footer>
+
+    <script src="TelaControleReservas.js"></script>
 </body>
-
 </html>

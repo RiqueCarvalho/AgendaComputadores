@@ -2,62 +2,334 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comunicados - Escola Estadual</title>
-  <link rel="stylesheet" href="TelaAviso.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicados - Escola Estadual</title>
+    <link rel="stylesheet" href="TelaAviso.css">
 </head>
 
 <body>
 
-  <header>
+<header>
     <div class="header-inner">
-      <div class="logo-wrap">
-        <img src="imagens/IMG-20260422-WA0002(1).png" alt="Logo Escola" class="logo" />
-      </div>
-      <h1 class="titulo">Comunicados</h1>
-      <button class="menu-btn" aria-label="Menu">
+        <div class="logo-wrap">
+            <img src="imagens/IMG-20260422-WA0002(1).png"
+                 alt="Logo Escola" class="logo">
+        </div>
+        <h1 class="titulo">Comunicados</h1>
     </div>
     <div class="header-wave"></div>
-  </header>
+</header>
 
-  <main>
-    <div class="cards-grid" id="grid-avisos">
-      <!-- Os avisos do banco vão aparecer aqui -->
+<main>
+
+    <!-- BOTÃO ADMINISTRATIVO -->
+    <div class="admin-area">
+        <button id="btn-admin" class="btn-admin">
+            Área administrativa
+        </button>
+
+        <button id="btn-sair" class="btn-sair" hidden>
+            Sair da administração
+        </button>
     </div>
 
-    <!-- Botão Voltar (mantenha fora da grid para não sumir) -->
+    <!-- FORMULÁRIO DE CADASTRO -->
+    <section id="painel-admin" class="cadastro" hidden>
+
+        <h2 id="titulo-form">Adicionar comunicado</h2>
+
+        <form id="form-aviso">
+
+            <input type="text" id="titulo"
+                   placeholder="Título do comunicado" required>
+
+            <textarea id="conteudo"
+                      placeholder="Escreva o comunicado..."
+                      required></textarea>
+
+            <input type="url" id="imagemUrl"
+                   placeholder="Link da imagem (opcional)">
+
+            <div class="botoes-form">
+                <button type="submit" class="btn-publicar"
+                        id="btn-publicar">
+                    Publicar comunicado
+                </button>
+
+                <button type="button" id="btn-cancelar"
+                        class="btn-cancelar" hidden>
+                    Cancelar edição
+                </button>
+            </div>
+
+        </form>
+
+        <p id="mensagem"></p>
+
+    </section>
+
+    <!-- LISTA DE COMUNICADOS -->
+    <section class="avisos">
+        <h2>Comunicados da escola</h2>
+
+        <div class="cards-grid" id="grid-avisos"></div>
+    </section>
+
     <div class="center-col">
-      <a href="index.html" class="btn-voltar">Voltar</a>
+        <a href="index.html" class="btn-voltar">Voltar</a>
     </div>
 
     <div class="footer-logo">
-      <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo do Estado de São Paulo" />
+        <img src="imagens/São_Paulo_Government_Logo.svg.png"
+             alt="Governo do Estado de São Paulo">
     </div>
-  </main>
 
-  <script>
-    async function carregarAvisos() {
-      const response = await fetch('http://localhost:8080/api/avisos');
-      const avisos = await response.json();
-      const grid = document.getElementById('grid-avisos');
+</main>
 
-      grid.innerHTML = avisos.map(aviso => `
-            <div class="card">
-                <div class="card-img-wrap">
-                    <img src="${aviso.imagemUrl}" alt="${aviso.titulo}" />
-                </div>
-                <div class="card-body">
-                    <p><strong>${aviso.titulo}:</strong></p>
-                    <p>${aviso.conteudo}</p>
-                </div>
-            </div>
-        `).join('');
+<script>
+
+const CHAVE = "comunicados_escola";
+const SENHA = "Cl@uadm";
+
+const grid = document.getElementById("grid-avisos");
+const form = document.getElementById("form-aviso");
+const painel = document.getElementById("painel-admin");
+const mensagem = document.getElementById("mensagem");
+
+const btnAdmin = document.getElementById("btn-admin");
+const btnSair = document.getElementById("btn-sair");
+const btnCancelar = document.getElementById("btn-cancelar");
+const btnPublicar = document.getElementById("btn-publicar");
+
+let modoAdmin = false;
+let editando = null;
+
+// BUSCAR AVISOS SALVOS
+function obterAvisos() {
+    try {
+        return JSON.parse(localStorage.getItem(CHAVE)) || [];
+    } catch {
+        return [];
+    }
+}
+
+// SALVAR AVISOS
+function salvarAvisos(avisos) {
+    localStorage.setItem(CHAVE, JSON.stringify(avisos));
+}
+
+// MOSTRAR AVISOS
+function carregarAvisos() {
+
+    const avisos = obterAvisos();
+
+    grid.innerHTML = "";
+
+    if (avisos.length === 0) {
+        const vazio = document.createElement("p");
+        vazio.textContent = "Nenhum comunicado publicado no momento.";
+        grid.appendChild(vazio);
+        return;
     }
 
-    // Carrega os avisos assim que a página abre
-    window.onload = carregarAvisos;
-  </script>
-</body>
+    avisos.forEach((aviso, indice) => {
 
+        const card = document.createElement("article");
+        card.className = "card";
+
+        if (aviso.imagemUrl) {
+            const imagem = document.createElement("img");
+            imagem.src = aviso.imagemUrl;
+            imagem.alt = "Imagem do comunicado";
+            imagem.className = "imagem-aviso";
+            imagem.onerror = () => imagem.remove();
+
+            card.appendChild(imagem);
+        }
+
+        const corpo = document.createElement("div");
+        corpo.className = "card-body";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = aviso.titulo;
+
+        const conteudo = document.createElement("p");
+        conteudo.textContent = aviso.conteudo;
+
+        corpo.appendChild(titulo);
+        corpo.appendChild(conteudo);
+
+        if (modoAdmin) {
+
+            const acoes = document.createElement("div");
+            acoes.className = "acoes";
+
+            const editar = document.createElement("button");
+            editar.textContent = "Editar";
+            editar.className = "btn-editar";
+            editar.addEventListener("click", () => editarAviso(indice));
+
+            const excluir = document.createElement("button");
+            excluir.textContent = "Excluir";
+            excluir.className = "btn-excluir";
+            excluir.addEventListener("click", () => excluirAviso(indice));
+
+            acoes.appendChild(editar);
+            acoes.appendChild(excluir);
+            corpo.appendChild(acoes);
+        }
+
+        card.appendChild(corpo);
+        grid.appendChild(card);
+
+    });
+}
+
+// ENTRAR NA ADMINISTRAÇÃO
+btnAdmin.addEventListener("click", () => {
+
+    const senha = prompt("Digite a senha administrativa:");
+
+    if (senha === SENHA) {
+
+        modoAdmin = true;
+
+        btnAdmin.hidden = true;
+        btnSair.hidden = false;
+        painel.hidden = false;
+
+        carregarAvisos();
+
+    } else if (senha !== null) {
+
+        alert("Senha incorreta!");
+
+    }
+
+});
+
+// SAIR DA ADMINISTRAÇÃO
+btnSair.addEventListener("click", () => {
+
+    modoAdmin = false;
+    painel.hidden = true;
+
+    btnAdmin.hidden = false;
+    btnSair.hidden = true;
+
+    limparFormulario();
+    carregarAvisos();
+
+});
+
+// PUBLICAR OU ATUALIZAR
+form.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const titulo = document.getElementById("titulo").value.trim();
+    const conteudo = document.getElementById("conteudo").value.trim();
+    const imagemUrl = document.getElementById("imagemUrl").value.trim();
+
+    if (!titulo || !conteudo) {
+        mensagem.textContent = "Preencha o título e o conteúdo.";
+        return;
+    }
+
+    if (imagemUrl && !/^https?:\/\//i.test(imagemUrl)) {
+        mensagem.textContent = "Digite um link de imagem válido (HTTP ou HTTPS).";
+        return;
+    }
+
+    const avisos = obterAvisos();
+
+    const novoAviso = {
+        titulo,
+        conteudo,
+        imagemUrl
+    };
+
+    if (editando !== null) {
+
+        avisos[editando] = novoAviso;
+        mensagem.textContent = "Comunicado atualizado com sucesso!";
+
+    } else {
+
+        avisos.unshift(novoAviso);
+        mensagem.textContent = "Comunicado publicado com sucesso!";
+
+    }
+
+    salvarAvisos(avisos);
+
+    limparFormulario();
+    carregarAvisos();
+
+});
+
+// EDITAR
+function editarAviso(indice) {
+
+    const aviso = obterAvisos()[indice];
+
+    document.getElementById("titulo").value = aviso.titulo;
+    document.getElementById("conteudo").value = aviso.conteudo;
+    document.getElementById("imagemUrl").value = aviso.imagemUrl || "";
+
+    editando = indice;
+
+    document.getElementById("titulo-form").textContent =
+        "Editar comunicado";
+
+    btnPublicar.textContent = "Salvar alterações";
+    btnCancelar.hidden = false;
+
+    mensagem.textContent = "";
+
+    painel.scrollIntoView({ behavior: "smooth" });
+}
+
+// EXCLUIR
+function excluirAviso(indice) {
+
+    if (!confirm("Tem certeza que deseja excluir este comunicado?")) {
+        return;
+    }
+
+    const avisos = obterAvisos();
+
+    avisos.splice(indice, 1);
+
+    salvarAvisos(avisos);
+    carregarAvisos();
+
+    mensagem.textContent = "Comunicado excluído.";
+}
+
+// LIMPAR FORMULÁRIO
+function limparFormulario() {
+
+    form.reset();
+    editando = null;
+
+    document.getElementById("titulo-form").textContent =
+        "Adicionar comunicado";
+
+    btnPublicar.textContent = "Publicar comunicado";
+    btnCancelar.hidden = true;
+
+    mensagem.textContent = "";
+}
+
+// CANCELAR EDIÇÃO
+btnCancelar.addEventListener("click", limparFormulario);
+
+// INICIAR
+carregarAvisos();
+
+</script>
+
+</body>
 </html>

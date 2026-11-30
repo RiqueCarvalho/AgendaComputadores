@@ -4,52 +4,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comunicados ADM</title>
-
+    <title>Painel Administrativo</title>
     <link rel="stylesheet" href="TelaCadastroAvisos.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <header class="topo">
+        <div class="marca">
+            <div class="icone">✦</div>
+            <div>
+                <span class="subtitulo">ÁREA RESTRITA</span>
+                <h1>Painel Administrativo</h1>
+                <p>Central de comunicados escolares</p>
+            </div>
+        </div>
 
+        <a href="TelaAviso.html" class="link-publico">
+            Ver página pública ↗
+        </a>
+    </header>
 
+    <main class="conteudo">
 
-        <!-- Área dos avisos -->
-        <div class="avisos-container" id="avisosContainer">
+        <section class="boas-vindas">
+            <span class="etiqueta">ADMINISTRAÇÃO</span>
+            <h2>Gerenciar comunicados</h2>
+            <p>Publique, atualize e organize os avisos da escola.</p>
+        </section>
 
-            <!-- Card adicionar -->
-            <div class="card adicionar-card">
+        <section class="painel">
 
-                <h2>Adicionar comunicado</h2>
+            <div class="formulario">
+                <div class="titulo-secao">
+                    <div class="icone-secao">+</div>
+                    <div>
+                        <h2>Novo comunicado</h2>
+                        <p>Preencha as informações abaixo.</p>
+                    </div>
+                </div>
 
-                <input type="file" id="imagemInput" accept="image/*">
+                <form id="formAviso">
 
-                <textarea id="textoInput" placeholder="Digite o aviso..."></textarea>
+                    <label for="textoInput">Mensagem do comunicado</label>
 
-                <button onclick="adicionarAviso()">
-                    Adicionar
-                </button>
+                    <textarea
+                        id="textoInput"
+                        placeholder="Escreva aqui o comunicado que deseja publicar..."
+                        required
+                    ></textarea>
+
+                    <div class="botoes-formulario">
+                        <button type="submit" id="btnPublicar">
+                            Publicar comunicado
+                        </button>
+
+                        <button type="button" id="btnCancelar" class="btn-cancelar">
+                            Cancelar edição
+                        </button>
+                    </div>
+
+                    <p id="mensagemStatus" class="mensagem-status"></p>
+
+                </form>
+            </div>
+
+            <div class="area-lista">
+
+                <div class="titulo-lista">
+                    <div>
+                        <h2>Comunicados publicados</h2>
+                        <p>Todos os avisos cadastrados.</p>
+                    </div>
+
+                    <span id="contadorAvisos" class="contador">0 avisos</span>
+                </div>
+
+                <div id="avisosContainer" class="avisos-container">
+                    <!-- Os comunicados aparecem aqui pelo JavaScript -->
+                </div>
 
             </div>
 
-        </div>
+        </section>
 
-    </div>
+    </main>
 
-    <!-- Modal da imagem -->
-    <div class="modal-imagem" id="modalImagem">
-
-        <span class="fechar-modal" onclick="fecharImagem()">
-            ✖
-        </span>
-
-        <img id="imagemExpandida">
-
-    </div>
+    <footer>
+        <span>PAINEL ADMINISTRATIVO</span>
+        <span>Central de comunicados escolares</span>
+    </footer>
 
     <script src="avisos.js"></script>
 
 </body>
-
 </html>

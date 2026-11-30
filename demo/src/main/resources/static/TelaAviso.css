@@ -1,246 +1,260 @@
-	
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-
-/* =====================
-   RESET & BASE
-===================== */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+[hidden] {
+    display: none !important;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f5f5f5;
-  color: #222;
-  min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #24344d;
 }
 
-/* =====================
-   HEADER
-===================== */  
 header {
-  background-color: #112679;
-  position: relative;
-  padding-bottom: 30px;
-  overflow: hidden;
-
-  border-bottom-left-radius: 50% 40%;
-  border-bottom-right-radius: 50% 40%;
+    background: #173b68;
+    color: white;
+    padding: 25px;
 }
 
-.header-inner{
-  width: 100%;
-  height: 200px;
-  background: linear-gradient(to right, #0041b3, #0027a7);
-  
-  border-bottom-left-radius: 50% 40%;
-  border-bottom-right-radius: 50% 40%;
-
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 30px;
-  color: white;
-  font-family: Arial;
-  box-sizing: border-box;
-}
-
-.logo-wrap {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  top: 10px;
-  z-index: 10; /* fica em cima de tudo */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
 }
 
 .logo {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0);
-  background: rgba(255,255,255,0.1);
-  padding: 4px;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
 }
 
 .titulo {
-  color: #ffffff;
-  font-size: 2rem;
-  font-weight: 400;
-  letter-spacing: 2px;
-  margin-top: 80px;
-  text-align: center;
-  width: 100%;
+    font-size: 30px;
 }
 
-.menu-btn {
-  position: absolute;
-  right: 24px;
-  top: 22px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 4px;
-}
-
-.menu-btn span {
-  display: block;
-  width: 30px;
-  height: 4px;
-  background-color: #fff;
-  border-radius: 2px;
-}
-
-/* Onda na base do header */
-.header-wave {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 50%;
-  height: 40px;
-  border-radius: 50% 50% 0 0 / 50% 50% 0 0;
-}
-
-/* =====================
-   MAIN / GRID
-===================== */
 main {
-  padding: 40px 24px 40px;
-  max-width: 1200px;
-  margin: 0 auto;
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+/* ADMINISTRAÇÃO */
+
+.admin-area {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-admin,
+.btn-sair {
+    background: #173b68;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.btn-sair {
+    background: #64748b;
+}
+
+/* FORMULÁRIO */
+
+.cadastro {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+    margin-bottom: 35px;
+}
+
+.cadastro h2,
+.avisos h2 {
+    color: #173b68;
+    margin-bottom: 20px;
+}
+
+#form-aviso {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccd4df;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.botoes-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-publicar,
+.btn-cancelar {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-publicar {
+    background: #173b68;
+}
+
+.btn-cancelar {
+    background: #777;
+}
+
+#mensagem {
+    margin-top: 15px;
+    color: #176b3a;
+}
+
+/* COMUNICADOS */
+
+.avisos {
+    margin-top: 30px;
 }
 
 .cards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 32px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
 }
 
-/* =====================
-   CARDS
-===================== */
 .card {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-  display: flex;
-  flex-direction: column;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000015;
 }
 
-.card-meio {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-  display: flex;
-  flex-direction: column;
-}
-
-.card-img-wrap {
-  width: 100%;
-  height: 180px;
-  overflow: hidden;
-  border: 2px solid #000000;
-  border-radius: 10px 10px 0 0;
-}
-
-.card-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.imagem-aviso {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
 }
 
 .card-body {
-  padding: 20px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border: 1px solid #ddd;
-  border-top: none;
-  border-radius: 0 0 10px 10px;
-  font-size: 0.97rem;
-  line-height: 1.6;
-  color: #222;
+    padding: 20px;
 }
 
-/* =====================
-   COLUNA CENTRAL (botão)
-===================== */
+.card-body h3 {
+    color: #173b68;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.card-body p {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* BOTÕES DE EDIÇÃO */
+
+.acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-editar,
+.btn-excluir {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-editar {
+    background: #24568e;
+}
+
+.btn-excluir {
+    background: #b83232;
+}
+
+/* VOLTAR */
+
 .center-col {
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
-  margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    margin: 35px 0;
 }
 
-/* =====================
-   BOTÃO VOLTAR
-===================== */
 .btn-voltar {
-  background-color: #4cce4c;
-  color: #fff;
-  border: none;
-  border-radius: 40px;
-  padding: 16px 48px;
-
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  letter-spacing: 1px;
-  box-shadow: 0 4px 12px rgba(76, 206, 76, 0.35);
-  transition: background 0.2s, transform 0.15s;
+    background: #173b68;
+    color: white;
+    text-decoration: none;
+    padding: 12px 35px;
+    border-radius: 7px;
 }
 
-.btn-voltar:hover {
-  background-color: #3ab83a;
-  transform: scale(1.04);
+.btn-voltar:hover,
+.btn-publicar:hover,
+.btn-admin:hover {
+    opacity: 0.85;
 }
 
-/* =====================
-   FOOTER LOGO (SP)
-===================== */
+/* RODAPÉ */
+
 .footer-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 150px;
-  color: #555;
-  font-size: 0.8rem;
-  text-align: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
 }
 
 .footer-logo img {
-  width: 150px;
-  object-fit: contain;
+    width: 160px;
+    object-fit: contain;
 }
 
-/* =====================
-   RESPONSIVO
-===================== */
-@media (max-width: 768px) {
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
+/* CELULAR */
 
-  .center-col {
-    order: 3;
-  }
+@media (max-width: 600px) {
 
-  .card:last-of-type {
-    order: 2;
-  }
+    .titulo {
+        font-size: 23px;
+    }
 
-  .titulo {
-    font-size: 1.5rem;
-  }
+    .logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .cadastro {
+        padding: 18px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
 }

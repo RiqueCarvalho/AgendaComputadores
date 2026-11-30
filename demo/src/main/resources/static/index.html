@@ -1,150 +1,277 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu Principal</title>
-  <link rel="stylesheet" href="TelaPrincipal.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare | Menu Principal</title>
+
+    <link rel="stylesheet" href="TelaPrincipal.css">
 </head>
 
 <body>
 
-  <!-- CARROSSEL DE FUNDO -->
-  <div class="background-slider">
-    <img src="imagens/informatica.jpg" class="slide">
-    <img src="imagens/informatica2.jpg" class="slide">
-    <img src="imagens/informática-capa-1080x400.jpg" class="slide">
-    <img src="imagens/treinar.jpg" class="slide">
-  </div>
-
-  <!-- TOPO -->
-  <header class="topo">
-    <div class="decor">
-      <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo de São Paulo">
+    <!-- IMAGENS DE FUNDO -->
+    <div class="background-slider">
+        <img src="imagens/informatica.jpg" class="slide" alt="">
+        <img src="imagens/informatica2.jpg" class="slide" alt="">
+        <img src="imagens/informática-capa-1080x400.jpg" class="slide" alt="">
+        <img src="imagens/treinar.jpg" class="slide" alt="">
     </div>
 
-    <!-- TOGGLE DARK MODE -->
-    <label class="dark-toggle" title="Alternar modo escuro">
-      <input type="checkbox" id="darkToggle">
-      <div class="toggle-track">
-        <div class="toggle-knob" id="toggleIcon">🌙</div>
-      </div>
-      <span class="toggle-label" id="toggleLabel">Dark</span>
-    </label>
+    <!-- CABEÇALHO -->
+    <header class="topo">
 
-    <div class="menu" onclick="toggleMenu()">☰</div>
-  </header>
+        <div class="decor">
+            <img src="imagens/São_Paulo_Government_Logo.svg.png"
+                 alt="Governo de São Paulo">
+        </div>
 
-  <!-- MENU LATERAL -->
-  <div id="menuLateral" class="menu-lateral">
-    <a href="TelaFormulario.html">Nova reserva</a>
-    <a href="TelaCalendario.html">Visualizar datas</a>
-    <a href="TelaSobre.html">Sobre a Sala</a>
-    <a href="TelaAviso.html">Avisos</a>
-  </div>
+        <!-- MODO ESCURO -->
+        <label class="dark-toggle" title="Alternar modo escuro">
 
-  <!-- CONTEÚDO -->
-  <main class="container">
+            <input type="checkbox" id="darkToggle">
 
-    <a href="TelaCalendario.html" class="card">
-      <div class="icon calendario">📅</div>
-      <h3>Calendário</h3>
-      <p>Visualize datas, horários e reservas das salas.</p>
-      <span class="seta">→</span>
-    </a>
+            <div class="toggle-track">
+                <div class="toggle-knob" id="toggleIcon">🌙</div>
+            </div>
 
-    <a href="TelaFormulario.html" class="card">
-      <div class="icon reserva">📝</div>
-      <h3>Nova Reserva</h3>
-      <p>Solicite uma nova reserva de sala ou laboratório.</p>
-      <span class="seta">→</span>
-    </a>
+            <span class="toggle-label" id="toggleLabel">Dark</span>
 
-    <a href="TelaSobre.html" class="card destaque">
-      <div class="icon info">ℹ</div>
-      <h3>Sobre a Sala</h3>
-      <p>Informações, regras e orientações de uso da sala.</p>
-      <span class="seta">→</span>
-    </a>
+        </label>
 
-    <a href="TelaAviso.html" class="card">
-      <div class="icon aviso">⚠</div>
-      <h3>Avisos</h3>
-      <p>Comunicados importantes da escola e coordenação.</p>
-      <span class="seta">→</span>
-    </a>
+        <!-- BOTÃO DO MENU -->
+        <div class="menu" onclick="toggleMenu()">☰</div>
 
-    <a href="TelaCadastro.html" class="card">
-      <div class="icon cadastro">📋</div>
-      <h3>Cadastro Turma</h3>
-      <p>Cadastre turmas para utilização dos ambientes escolares.</p>
-      <span class="seta">→</span>
-    </a>
+    </header>
 
-  </main>
+    <!-- MENU LATERAL -->
+    <div id="menuLateral" class="menu-lateral">
 
-  <!-- RODAPÉ -->
-  <footer class="rodape">
-    <img src="imagens/São_Paulo_Government_Logo.svg.png" class="logo-footer">
-    <p>Governo de São Paulo | SAMPA</p>
-  </footer>
+        <a href="TelaDetalheCalendario.html">
+            Calendário
+        </a>
 
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <a href="TelaSobre.html">
+            Sobre a Sala
+        </a>
 
-  <!-- SCRIPT -->
-  <script>
-    // ===== MENU LATERAL (CORRIGIDO) =====
-    function toggleMenu() {
-      const menu = document.getElementById("menuLateral");
-      // O toggle adiciona a classe "ativo" se não tiver, e remove se tiver
-      menu.classList.toggle("ativo");
-    }
+        <a href="TelaAviso.html">
+            Avisos
+        </a>
 
-    // Fecha o menu se clicar em qualquer link lá dentro
-    $(".menu-lateral a").click(function () {
-      $("#menuLateral").removeClass("ativo");
-    });
+        <a href="TelaControleReservas.html">
+            Agendamento de Equipamentos
+        </a>
 
-    // ===== CARROSSEL =====
-    let index = 0;
-    const slides = $(".slide");
-    slides.hide().eq(0).show();
+        <a href="TelaCadastroAvisos.html">
+            Gerenciar Avisos
+        </a>
 
-    function trocarSlide() {
-      slides.eq(index).fadeOut(800);
-      index = (index + 1) % slides.length;
-      slides.eq(index).fadeIn(800);
-    }
-    setInterval(trocarSlide, 3000);
+        <a href="TelaPrincipalAdm.html">
+            Área Administrativa
+        </a>
 
-    // ===== DARK MODE =====
-    const toggle = document.getElementById("darkToggle");
-    const icon = document.getElementById("toggleIcon");
-    const label = document.getElementById("toggleLabel");
+    </div>
 
-    if (localStorage.getItem("tema") === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-      toggle.checked = true;
-      icon.textContent = "☀️";
-      label.textContent = "Light";
-    }
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
 
-    toggle.addEventListener("change", () => {
-      if (toggle.checked) {
-        document.documentElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("tema", "dark");
-        icon.textContent = "☀️";
-        label.textContent = "Light";
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        localStorage.setItem("tema", "light");
-        icon.textContent = "🌙";
-        label.textContent = "Dark";
-      }
-    });
-  </script>
+        <!-- CALENDÁRIO -->
+        <a href="TelaDetalheCalendario.html" class="card">
+
+            <div class="icon calendario">📅</div>
+
+            <h3>Calendário</h3>
+
+            <p>
+                Visualize datas, horários e reservas das salas.
+            </p>
+
+            <span class="seta">→</span>
+
+        </a>
+
+        <!-- SOBRE A SALA -->
+        <a href="TelaSobre.html" class="card destaque">
+
+            <div class="icon info">ℹ</div>
+
+            <h3>Sobre a Sala</h3>
+
+            <p>
+                Informações, regras e orientações de uso da sala.
+            </p>
+
+            <span class="seta">→</span>
+
+        </a>
+
+        <!-- AVISOS -->
+        <a href="TelaAviso.html" class="card">
+
+            <div class="icon aviso">⚠</div>
+
+            <h3>Avisos</h3>
+
+            <p>
+                Comunicados importantes da escola e coordenação.
+            </p>
+
+            <span class="seta">→</span>
+
+        </a>
+
+        <!-- AGENDAMENTO DE EQUIPAMENTOS -->
+        <a href="TelaControleReservas.html" class="card">
+
+            <div class="icon reserva">💻</div>
+
+            <h3>Agendamento de Equipamentos</h3>
+
+            <p>
+                Consulte e organize os agendamentos dos equipamentos.
+            </p>
+
+            <span class="seta">→</span>
+
+        </a>
+
+        <!-- GERENCIAR AVISOS -->
+        <a href="TelaCadastroAvisos.html" class="card">
+
+            <div class="icon cadastro">📢</div>
+
+            <h3>Gerenciar Avisos</h3>
+
+            <p>
+                Cadastre e organize os comunicados da escola.
+            </p>
+
+            <span class="seta">→</span>
+
+        </a>
+
+        <!-- ÁREA ADMINISTRATIVA -->
+        <a href="TelaPrincipalAdm.html" class="card">
+
+            <div class="icon info">⚙️</div>
+
+            <h3>Área Administrativa</h3>
+
+            <p>
+                Acesse as ferramentas de administração do sistema.
+            </p>
+
+            <span class="seta">→</span>
+
+        </a>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <img src="imagens/São_Paulo_Government_Logo.svg.png"
+             class="logo-footer"
+             alt="Governo de São Paulo">
+
+        <p>Governo de São Paulo | Educare</p>
+
+    </footer>
+
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+
+        // ABRIR E FECHAR MENU
+        function toggleMenu() {
+
+            const menu = document.getElementById("menuLateral");
+
+            menu.classList.toggle("ativo");
+
+        }
+
+        // FECHAR MENU AO CLICAR EM UM LINK
+        $(".menu-lateral a").click(function () {
+
+            $("#menuLateral").removeClass("ativo");
+
+        });
+
+
+        // CARROSSEL DE IMAGENS
+        let index = 0;
+
+        const slides = $(".slide");
+
+        slides.hide().eq(0).show();
+
+        function trocarSlide() {
+
+            slides.eq(index).fadeOut(800);
+
+            index = (index + 1) % slides.length;
+
+            slides.eq(index).fadeIn(800);
+
+        }
+
+        setInterval(trocarSlide, 3000);
+
+
+        // MODO ESCURO
+        const toggle = document.getElementById("darkToggle");
+
+        const icon = document.getElementById("toggleIcon");
+
+        const label = document.getElementById("toggleLabel");
+
+
+        // CARREGAR TEMA SALVO
+        if (localStorage.getItem("tema") === "dark") {
+
+            document.documentElement.setAttribute("data-theme", "dark");
+
+            toggle.checked = true;
+
+            icon.textContent = "☀️";
+
+            label.textContent = "Light";
+
+        }
+
+
+        // ALTERAR TEMA
+        toggle.addEventListener("change", () => {
+
+            if (toggle.checked) {
+
+                document.documentElement.setAttribute("data-theme", "dark");
+
+                localStorage.setItem("tema", "dark");
+
+                icon.textContent = "☀️";
+
+                label.textContent = "Light";
+
+            } else {
+
+                document.documentElement.removeAttribute("data-theme");
+
+                localStorage.setItem("tema", "light");
+
+                icon.textContent = "🌙";
+
+                label.textContent = "Dark";
+
+            }
+
+        });
+
+    </script>
 
 </body>
-
 </html>
