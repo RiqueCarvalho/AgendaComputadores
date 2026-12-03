@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educare - Menu Principal</title>
+  <link rel="stylesheet" href="TelaPrincipal.css">
+</head>
+
+<body>
+
+  <!-- CARROSSEL DE FUNDO -->
+  <div class="background-slider">
+    <img src="imagens/informatica.jpg" class="slide" alt="">
+    <img src="imagens/informatica2.jpg" class="slide" alt="">
+    <img src="imagens/informática-capa-1080x400.jpg" class="slide" alt="">
+    <img src="imagens/treinar.jpg" class="slide" alt="">
+  </div>
+  <div class="bg-overlay"></div>
+
+  <!-- TOPO -->
+  <header class="topo">
+    <div class="decor">
+      <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo de São Paulo">
+    </div>
+
+    <div class="topo-titulo">
+      <span class="badge-perfil">Portal do Professor</span>
+      <h1>Educare — Reserva de Equipamentos</h1>
+    </div>
+
+    <div class="topo-acoes">
+      <!-- TOGGLE DARK MODE -->
+      <label class="dark-toggle" title="Alternar modo escuro">
+        <input type="checkbox" id="darkToggle">
+        <div class="toggle-track">
+          <div class="toggle-knob" id="toggleIcon">🌙</div>
+        </div>
+        <span class="toggle-label" id="toggleLabel">Dark</span>
+      </label>
+
+      <button type="button" class="menu" id="btnMenu" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <!-- OVERLAY E MENU LATERAL -->
+  <div id="menuOverlay" class="menu-overlay"></div>
+  <nav id="menuLateral" class="menu-lateral" aria-label="Menu lateral">
+    <div class="menu-lateral-head">
+      <span id="usuarioAtivo">Professor</span>
+      <button type="button" class="fechar-menu" id="btnFecharMenu" aria-label="Fechar menu">✕</button>
+    </div>
+    <a href="TelaFormulario.html">📝 Nova Reserva</a>
+    <a href="TelaCalendario.html">📅 Visualizar Datas</a>
+    <a href="TelaSobre.html">ℹ️ Sobre a Sala</a>
+    <a href="TelaAviso.html">⚠️ Avisos</a>
+    <a href="TelaCadastro.html">📋 Cadastro Turma</a>
+    <a href="TelaLogin.html" id="btnSair" class="menu-sair">🚪 Sair / Trocar Conta</a>
+  </nav>
+
+  <!-- CONTEÚDO -->
+  <main class="container">
+
+    <a href="TelaCalendario.html" class="card">
+      <div class="icon calendario">📅</div>
+      <h3>Calendário</h3>
+      <p>Visualize datas, horários e reservas das salas.</p>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="TelaFormulario.html" class="card">
+      <div class="icon reserva">📝</div>
+      <h3>Nova Reserva</h3>
+      <p>Solicite uma nova reserva de sala ou laboratório.</p>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="TelaSobre.html" class="card destaque">
+      <div class="icon info">ℹ</div>
+      <h3>Sobre a Sala</h3>
+      <p>Informações, regras e orientações de uso da sala.</p>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="TelaAviso.html" class="card">
+      <div class="icon aviso">⚠</div>
+      <h3>Avisos</h3>
+      <p>Comunicados importantes da escola e coordenação.</p>
+      <span class="seta">→</span>
+    </a>
+
+    <a href="TelaCadastro.html" class="card">
+      <div class="icon cadastro">📋</div>
+      <h3>Cadastro Turma</h3>
+      <p>Cadastre turmas para utilização dos ambientes escolares.</p>
+      <span class="seta">→</span>
+    </a>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <img src="imagens/São_Paulo_Government_Logo.svg.png" class="logo-footer" alt="Governo de São Paulo">
+    <p>Governo de São Paulo | E.E. Profª Claudirene Aparecida José da Silva</p>
+  </footer>
+
+  <script src="educare-store.js"></script>
+  <script>
+    // ===== MENU LATERAL =====
+    const menuLateral = document.getElementById("menuLateral");
+    const menuOverlay = document.getElementById("menuOverlay");
+    const btnMenu = document.getElementById("btnMenu");
+    const btnFecharMenu = document.getElementById("btnFecharMenu");
+
+    function abrirMenu() {
+      menuLateral.classList.add("ativo");
+      menuOverlay.classList.add("ativo");
+    }
+
+    function fecharMenu() {
+      menuLateral.classList.remove("ativo");
+      menuOverlay.classList.remove("ativo");
+    }
+
+    btnMenu.addEventListener("click", () => {
+      menuLateral.classList.contains("ativo") ? fecharMenu() : abrirMenu();
+    });
+    btnFecharMenu.addEventListener("click", fecharMenu);
+    menuOverlay.addEventListener("click", fecharMenu);
+    document.querySelectorAll(".menu-lateral a").forEach(a => a.addEventListener("click", fecharMenu));
+
+    // ===== SESSÃO =====
+    const sessao = EducareStore.getSessao();
+    if (sessao && sessao.nome) {
+      document.getElementById("usuarioAtivo").textContent = sessao.nome;
+    }
+    document.getElementById("btnSair").addEventListener("click", () => {
+      EducareStore.setSessao(null);
+    });
+
+    // ===== CARROSSEL SEM DEPENDÊNCIA EXTERNA =====
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let slideIndex = 0;
+    slides.forEach((s, idx) => s.classList.toggle("visivel", idx === 0));
+    setInterval(() => {
+      slides[slideIndex].classList.remove("visivel");
+      slideIndex = (slideIndex + 1) % slides.length;
+      slides[slideIndex].classList.add("visivel");
+    }, 3500);
+
+    // ===== DARK MODE =====
+    const toggle = document.getElementById("darkToggle");
+    const icon = document.getElementById("toggleIcon");
+    const label = document.getElementById("toggleLabel");
+
+    function aplicarTema(escuro) {
+      if (escuro) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        toggle.checked = true;
+        icon.textContent = "☀️";
+        label.textContent = "Light";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        toggle.checked = false;
+        icon.textContent = "🌙";
+        label.textContent = "Dark";
+      }
+    }
+
+    aplicarTema(localStorage.getItem("tema") === "dark");
+
+    toggle.addEventListener("change", () => {
+      localStorage.setItem("tema", toggle.checked ? "dark" : "light");
+      aplicarTema(toggle.checked);
+    });
+  </script>
+
+</body>
+
+</html>

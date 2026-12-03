@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare - Sobre a Sala de Informática</title>
+    <link rel="stylesheet" href="TelaSobre.css">
+</head>
+
+<body>
+
+    <div class="grid-container">
+
+        <!-- Barra de Navegação Superior -->
+        <div class="top-nav full-width">
+            <a href="index.html" id="btnVoltarHome" class="btn-voltar-topo">← Voltar ao Menu</a>
+            <div class="top-logos">
+                <img class="seal-top" src="imagens/IMG-20260422-WA0002(1).png" alt="Brasão Escola Estadual Profª Claudirene">
+                <img class="logosp" src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo de São Paulo">
+            </div>
+        </div>
+
+        <!-- Cabeçalho Principal -->
+        <header class="main-title">
+            <h1>SOBRE A SALA DE INFORMÁTICA</h1>
+            <p>Infraestrutura digital, diretrizes e suporte técnico ao corpo docente e discente.</p>
+        </header>
+
+        <!-- Card 1: Inventário com Função de Salvar Automatizada -->
+        <section class="card">
+            <div class="card-head-row">
+                <h2>Dispositivos Disponíveis</h2>
+                <span id="saveStatus" class="save-badge">Salvo automaticamente</span>
+            </div>
+            <ul>
+                <li>Chromebooks <input type="number" min="0" id="pc-chromebook" class="badge-input" value="28"></li>
+                <li>Notebooks Lenovo <input type="number" min="0" id="pc-lenovo" class="badge-input" value="27"></li>
+                <li>Notebooks Positivo <input type="number" min="0" id="pc-positivo" class="badge-input" value="36"></li>
+                <li>Desktops Operacionais <input type="number" min="0" id="pc-desktop" class="badge-input" value="32"></li>
+                <li>Celulares <input type="number" min="0" id="celular" class="badge-input" value="32"></li>
+            </ul>
+        </section>
+
+        <!-- Card 2: Período de Atendimento -->
+        <section class="card">
+            <h2>Horários de Funcionamento</h2>
+            <div class="horarios">07:00 às 12:20</div>
+            <div class="horarios">13:00 às 18:20</div>
+            <p class="turno-obs">* Turnos Matutino e Vespertino</p>
+        </section>
+
+        <!-- Card 3: Regulamento Escolar -->
+        <section class="card">
+            <h2>Regras de Utilização</h2>
+            <ul>
+                <li>Proibido o consumo de alimentos e bebidas.</li>
+                <li>Obrigatório o uso de fones de ouvido para áudios.</li>
+                <li>Mantenha o silêncio e a organização das estações.</li>
+                <li>Não altere configurações do sistema operacional.</li>
+            </ul>
+        </section>
+
+        <!-- Card 4: Ambientes Virtuais -->
+        <section class="card">
+            <h2>Sistemas e Softwares</h2>
+            <ul>
+                <li>Microsoft Windows 11 Pro</li>
+                <li>Google ChromeOS Ambiente</li>
+                <li>Pacote Corporativo Office 365</li>
+                <li>IDEs e Ferramentas de Programação</li>
+            </ul>
+        </section>
+
+        <!-- Card 5: Acessibilidade e Reservas -->
+        <section class="card option-card">
+            <div>
+                <h2>Acessibilidade e Reservas</h2>
+                <ul>
+                    <li>Agendamento prévio com a coordenação.</li>
+                    <li>Prioridade para aulas práticas e plataformas SP.</li>
+                </ul>
+            </div>
+            <a href="TelaFormulario.html" class="btn-reserva">Efetuar Reserva de Sala</a>
+        </section>
+
+        <!-- Card 6: Informações de Contato -->
+        <section class="card">
+            <h2>Canais de Atendimento</h2>
+            <p>Suporte Técnico: <strong>suporte.ti@escola.edu.br</strong></p>
+            <p>Localização: <strong>Bloco B, Pavimento Superior — Sala de Recursos 02</strong></p>
+            <p>Escola: <strong>E.E. Profª Claudirene Aparecida José da Silva</strong></p>
+        </section>
+
+        <!-- Rodapé Estilizado -->
+        <footer class="full-width">
+            <p>Certifique-se de salvar suas atividades em nuvem antes do término do horário. Boa sessão de estudos!</p>
+        </footer>
+
+    </div>
+
+    <script src="educare-store.js"></script>
+    <script>
+        document.getElementById('btnVoltarHome').href = EducareStore.getHomeUrl();
+
+        const camposDispositivos = ['pc-chromebook', 'pc-lenovo', 'pc-positivo', 'pc-desktop', 'celular'];
+        const saveStatus = document.getElementById('saveStatus');
+        let saveTimer = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            camposDispositivos.forEach(id => {
+                const valorSalvo = localStorage.getItem(id);
+                if (valorSalvo !== null) {
+                    document.getElementById(id).value = valorSalvo;
+                }
+            });
+        });
+
+        camposDispositivos.forEach(id => {
+            const input = document.getElementById(id);
+            input.addEventListener('input', (evento) => {
+                localStorage.setItem(id, evento.target.value);
+                saveStatus.classList.add('ativo');
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(() => {
+                    saveStatus.classList.remove('ativo');
+                }, 1600);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

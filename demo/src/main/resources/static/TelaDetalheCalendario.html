@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare - Detalhes do Calendário</title>
+    <link rel="stylesheet" href="TelaDetalheCalendario.css">
+</head>
+
+<body>
+
+    <div class="top-blob"></div>
+
+    <!-- Menu Lateral -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+    <nav id="menuLateral" class="menu-lateral">
+        <div class="menu-lateral-head">
+            <span>Navegação</span>
+            <button type="button" id="btnFecharMenu" class="fechar-menu">✕</button>
+        </div>
+        <a href="index.html" id="linkMenuHome">🏠 Menu Principal</a>
+        <a href="TelaCalendario.html">📅 Calendário Geral</a>
+        <a href="TelaFormulario.html">📝 Formulário Completo</a>
+        <a href="TelaSobre.html">ℹ️ Sobre a Sala</a>
+        <a href="TelaAviso.html">⚠️ Avisos</a>
+    </nav>
+
+    <div class="top-actions-bar">
+        <a href="TelaCalendario.html" class="btn-top-back">← Voltar ao Calendário</a>
+        <div class="controls" id="globalControls">
+            <select id="monthSelect" aria-label="Selecionar mês"></select>
+            <select id="yearSelect" aria-label="Selecionar ano"></select>
+        </div>
+    </div>
+
+    <div class="container-calendar" id="calendarView">
+        <div class="header-blue">
+            <div class="logo-placeholder">
+                <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo do Estado de São Paulo" class="sp-header-logo">
+            </div>
+            <button type="button" class="menu-icon-sp" id="btnMenuSp" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div class="title-header-row">
+            <div class="title-area">
+                <p class="subtitle">Calendário de reservas por dia</p>
+                <h2 id="calendarTitle">Setembro 2026</h2>
+            </div>
+
+            <div class="school-seal">
+                <img src="imagens/IMG-20260422-WA0002(1).png" alt="Brasão Escola Estadual Profª Claudirene">
+            </div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="footer-area">
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--color-info);"></div>
+                    <span>Informática</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--color-notebook);"></div>
+                    <span>Notebook</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--color-celular);"></div>
+                    <span>Celulares</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-card-view" id="cardDetailsView">
+        <div class="card">
+            <h2>Agendamentos do Dia</h2>
+            <div class="card-date-subtitle" id="selectedDateLabel">01 de Setembro de 2026</div>
+
+            <div class="schedule-list" id="daySchedulesList"></div>
+
+            <div class="form-box">
+                <div class="form-group">
+                    <label for="inputProfessor">Professor(a):</label>
+                    <input type="text" id="inputProfessor" placeholder="Ex: Prof. Carlos Almeida">
+                </div>
+                <div class="form-group">
+                    <label for="inputClass">Turma:</label>
+                    <select id="inputClass"></select>
+                </div>
+                <div class="form-group">
+                    <label for="selectHorario">Horário / Aula:</label>
+                    <select id="selectHorario">
+                        <option value="1ª Aula (07:00 - 07:45)">1ª Aula (07:00 - 07:45)</option>
+                        <option value="2ª Aula (07:45 - 08:30)">2ª Aula (07:45 - 08:30)</option>
+                        <option value="3ª Aula (08:30 - 09:15)">3ª Aula (08:30 - 09:15)</option>
+                        <option value="4ª Aula (09:30 - 10:15)">4ª Aula (09:30 - 10:15)</option>
+                        <option value="5ª Aula (10:15 - 11:00)">5ª Aula (10:15 - 11:00)</option>
+                        <option value="6ª Aula (13:00 - 13:45)">6ª Aula (13:00 - 13:45)</option>
+                        <option value="7ª Aula (13:45 - 14:30)">7ª Aula (13:45 - 14:30)</option>
+                        <option value="8ª Aula (14:30 - 15:15)">8ª Aula (14:30 - 15:15)</option>
+                        <option value="9ª Aula (15:30 - 16:15)">9ª Aula (15:30 - 16:15)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Recursos Necessários:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="checkInformatica"> Informática</label>
+                        <label><input type="checkbox" id="checkNotebook"> Notebook</label>
+                        <label><input type="checkbox" id="checkCelular"> Celulares</label>
+                    </div>
+                </div>
+                <button type="button" class="btn-add" id="btnSaveReservation">Adicionar Novo Horário</button>
+            </div>
+
+            <div class="actions-layout">
+                <button type="button" class="btn-voltar" id="btnBackToCalendar">VOLTAR AO CALENDÁRIO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="educare-store.js"></script>
+    <script>
+        const meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        const diasSemana = ["Dom.", "Seg.", "Ter.", "Qua.", "Qui.", "Sex.", "Sab."];
+        let dataSelecionadaISO = "";
+
+        const monthSelect = document.getElementById('monthSelect');
+        const yearSelect = document.getElementById('yearSelect');
+        const calendarTitle = document.getElementById('calendarTitle');
+        const calendarGrid = document.getElementById('calendarGrid');
+
+        const calendarView = document.getElementById('calendarView');
+        const cardDetailsView = document.getElementById('cardDetailsView');
+        const globalControls = document.getElementById('globalControls');
+
+        const selectedDateLabel = document.getElementById('selectedDateLabel');
+        const daySchedulesList = document.getElementById('daySchedulesList');
+
+        const inputProfessor = document.getElementById('inputProfessor');
+        const inputClass = document.getElementById('inputClass');
+        const selectHorario = document.getElementById('selectHorario');
+        const checkInformatica = document.getElementById('checkInformatica');
+        const checkNotebook = document.getElementById('checkNotebook');
+        const checkCelular = document.getElementById('checkCelular');
+
+        // Menu Lateral
+        const menuLateral = document.getElementById('menuLateral');
+        const menuOverlay = document.getElementById('menuOverlay');
+        document.getElementById('linkMenuHome').href = EducareStore.getHomeUrl();
+        function toggleMenu() {
+            menuLateral.classList.toggle('ativo');
+            menuOverlay.classList.toggle('ativo');
+        }
+        document.getElementById('btnMenuSp').addEventListener('click', toggleMenu);
+        document.getElementById('btnFecharMenu').addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function setupTurmas() {
+            const turmas = EducareStore.getTurmas();
+            inputClass.innerHTML = '<option value="">Selecione a turma...</option>';
+            turmas.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.nome;
+                opt.textContent = `${t.nome} (${t.turno})`;
+                inputClass.appendChild(opt);
+            });
+        }
+
+        function setupSelectors(initialMonth, initialYear) {
+            meses.forEach((m, i) => {
+                const opt = new Option(m, i);
+                if (i === initialMonth) opt.selected = true;
+                monthSelect.add(opt);
+            });
+            for (let y = 2025; y <= 2030; y++) {
+                const opt = new Option(y, y);
+                if (y === initialYear) opt.selected = true;
+                yearSelect.add(opt);
+            }
+        }
+
+        function getReservasDoDia(isoDate) {
+            return EducareStore.getReservas()
+                .filter(r => r.data === isoDate && r.status !== 'Cancelado')
+                .sort((a, b) => (a.horario || '').localeCompare(b.horario || ''));
+        }
+
+        function renderCalendar(month, year) {
+            calendarTitle.textContent = `${meses[month]} ${year}`;
+            calendarGrid.innerHTML = '';
+
+            diasSemana.forEach(dia => {
+                const el = document.createElement('div');
+                el.className = 'weekday';
+                el.textContent = dia;
+                calendarGrid.appendChild(el);
+            });
+
+            const primeiroDiaSemana = new Date(year, month, 1).getDay();
+            const totalDiasMes = new Date(year, month + 1, 0).getDate();
+            const totalDiasMesAnterior = new Date(year, month, 0).getDate();
+            const totalSlots = (primeiroDiaSemana + totalDiasMes) > 35 ? 42 : 35;
+
+            for (let i = primeiroDiaSemana; i > 0; i--) {
+                createDayCard(totalDiasMesAnterior - i + 1, true, (primeiroDiaSemana - i) % 7);
+            }
+            for (let diaNum = 1; diaNum <= totalDiasMes; diaNum++) {
+                createDayCard(diaNum, false, (primeiroDiaSemana + diaNum - 1) % 7, month, year);
+            }
+            const totalCardsAteAgora = primeiroDiaSemana + totalDiasMes;
+            const restanteGrid = totalSlots - totalCardsAteAgora;
+            for (let i = 1; i <= restanteGrid; i++) {
+                createDayCard(i, true, (totalCardsAteAgora + i - 1) % 7);
+            }
+        }
+
+        function createDayCard(num, isOutMonth, diaSemanaIndex, month, year) {
+            const card = document.createElement('div');
+            card.className = 'day';
+            const displayNum = pad(num);
+
+            if (isOutMonth) card.classList.add('out-month');
+            const isWeekend = (diaSemanaIndex === 0 || diaSemanaIndex === 6);
+            if (isWeekend) card.classList.add('weekend');
+
+            const numSpan = document.createElement('span');
+            numSpan.className = 'day-number';
+            numSpan.textContent = displayNum;
+            card.appendChild(numSpan);
+
+            if (!isOutMonth && !isWeekend) {
+                const isoDate = `${year}-${pad(month + 1)}-${pad(num)}`;
+                const reservas = getReservasDoDia(isoDate);
+
+                reservas.forEach(reserva => {
+                    const row = document.createElement('div');
+                    row.className = 'reservation-row';
+
+                    const barGroup = document.createElement('div');
+                    barGroup.className = 'bar-group';
+                    (reserva.equipamentos || ['informatica']).forEach(t => {
+                        const bar = document.createElement('div');
+                        const cls = (t === 'celulares' || t === 'celular') ? 'celular' : t;
+                        bar.className = `bar ${cls}`;
+                        barGroup.appendChild(bar);
+                    });
+                    row.appendChild(barGroup);
+
+                    const meta = document.createElement('div');
+                    meta.className = 'reservation-meta';
+                    meta.textContent = reserva.turma;
+                    row.appendChild(meta);
+
+                    card.appendChild(row);
+                });
+
+                card.addEventListener('click', () => verDetalhesDoDia(num, month, year));
+            }
+            calendarGrid.appendChild(card);
+        }
+
+        function verDetalhesDoDia(dia, mes, ano) {
+            dataSelecionadaISO = `${ano}-${pad(mes + 1)}-${pad(dia)}`;
+            selectedDateLabel.textContent = `${pad(dia)} de ${meses[mes]} de ${ano}`;
+
+            const sessao = EducareStore.getSessao();
+            inputProfessor.value = sessao ? sessao.nome : '';
+            inputClass.value = '';
+            checkInformatica.checked = false;
+            checkNotebook.checked = false;
+            checkCelular.checked = false;
+
+            calendarView.style.display = 'none';
+            globalControls.style.display = 'none';
+            cardDetailsView.style.display = 'block';
+
+            atualizarListaSchedules();
+        }
+
+        function atualizarListaSchedules() {
+            daySchedulesList.innerHTML = '';
+            const lista = getReservasDoDia(dataSelecionadaISO);
+
+            if (lista.length === 0) {
+                daySchedulesList.innerHTML = '<p class="empty-msg">Nenhum agendamento para este dia.</p>';
+                return;
+            }
+
+            const mapaLabel = { informatica: 'Informática', notebook: 'Notebook', celulares: 'Celulares', celular: 'Celulares' };
+
+            lista.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'schedule-item';
+                const recursosTxt = (item.equipamentos || []).map(t => mapaLabel[t] || t).join(', ');
+                div.innerHTML = `
+                    <div class="schedule-info">
+                        <strong>${EducareStore.escapeHtml(item.horario)}</strong>
+                        <span>Turma: <b>${EducareStore.escapeHtml(item.turma)}</b> • ${EducareStore.escapeHtml(item.professor)}</span>
+                        <small>Recursos: ${EducareStore.escapeHtml(recursosTxt)}</small>
+                    </div>
+                    <button type="button" class="btn-remove-inline" data-id="${item.id}">Excluir</button>
+                `;
+                div.querySelector('.btn-remove-inline').addEventListener('click', () => removerHorario(item.id));
+                daySchedulesList.appendChild(div);
+            });
+        }
+
+        function removerHorario(id) {
+            if (!confirm('Deseja excluir esta reserva?')) return;
+            EducareStore.deleteReserva(id);
+            EducareStore.showToast('Reserva removida!');
+            atualizarListaSchedules();
+            renderCalendar(parseInt(monthSelect.value, 10), parseInt(yearSelect.value, 10));
+        }
+
+        document.getElementById('btnSaveReservation').addEventListener('click', () => {
+            const professor = inputProfessor.value.trim() || 'Professor';
+            const turma = inputClass.value.trim();
+            const horario = selectHorario.value;
+            const tipos = [];
+
+            if (checkInformatica.checked) tipos.push('informatica');
+            if (checkNotebook.checked) tipos.push('notebook');
+            if (checkCelular.checked) tipos.push('celulares');
+
+            if (!turma) {
+                EducareStore.showToast('Por favor, selecione a turma.', 'erro');
+                return;
+            }
+            if (tipos.length === 0) {
+                EducareStore.showToast('Escolha pelo menos um recurso.', 'erro');
+                return;
+            }
+
+            const existentes = getReservasDoDia(dataSelecionadaISO);
+            const conflito = existentes.some(r =>
+                r.horario === horario && (r.equipamentos || []).some(eq => tipos.includes(eq))
+            );
+            if (conflito) {
+                EducareStore.showToast('Já existe reserva para este horário e recurso!', 'aviso');
+                return;
+            }
+
+            EducareStore.addReserva({
+                professor,
+                turma,
+                data: dataSelecionadaISO,
+                horario,
+                equipamentos: tipos,
+                status: 'Agendado'
+            });
+
+            EducareStore.showToast('Horário reservado com sucesso!');
+            atualizarListaSchedules();
+            renderCalendar(parseInt(monthSelect.value, 10), parseInt(yearSelect.value, 10));
+
+            inputClass.value = '';
+            checkInformatica.checked = false;
+            checkNotebook.checked = false;
+            checkCelular.checked = false;
+        });
+
+        document.getElementById('btnBackToCalendar').addEventListener('click', () => {
+            cardDetailsView.style.display = 'none';
+            calendarView.style.display = 'block';
+            globalControls.style.display = 'flex';
+        });
+
+        monthSelect.addEventListener('change', () => {
+            renderCalendar(parseInt(monthSelect.value, 10), parseInt(yearSelect.value, 10));
+        });
+        yearSelect.addEventListener('change', () => {
+            renderCalendar(parseInt(monthSelect.value, 10), parseInt(yearSelect.value, 10));
+        });
+
+        // Verifica parâmetro ?data=YYYY-MM-DD na URL
+        const params = new URLSearchParams(window.location.search);
+        const paramData = params.get('data');
+        let initMonth = 8;
+        let initYear = 2026;
+
+        if (paramData && /^\d{4}-\d{2}-\d{2}$/.test(paramData)) {
+            const [y, m, d] = paramData.split('-').map(Number);
+            initYear = y;
+            initMonth = m - 1;
+            setupTurmas();
+            setupSelectors(initMonth, initYear);
+            renderCalendar(initMonth, initYear);
+            verDetalhesDoDia(d, initMonth, initYear);
+        } else {
+            setupTurmas();
+            setupSelectors(initMonth, initYear);
+            renderCalendar(initMonth, initYear);
+        }
+    </script>
+</body>
+
+</html>

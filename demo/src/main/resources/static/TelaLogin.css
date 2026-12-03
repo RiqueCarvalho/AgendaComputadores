@@ -1,0 +1,350 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: url('imagens/fundo.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-x: hidden;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* 🦉 ÁREA DA CORUJA */
+.coruja-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coruja-container {
+    position: relative;
+    width: min(380px, 78vw);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+.coruja-container:hover {
+    transform: scale(1.02);
+}
+
+.coruja-img {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.28));
+}
+
+/* 👁️ ÁREA DOS OLHOS */
+.olho {
+    position: absolute;
+    width: 13%;
+    height: 13%;
+    pointer-events: none;
+}
+
+.olho-esq {
+    top: 26%;
+    left: 29%;
+}
+
+.olho-dir {
+    top: 26%;
+    left: 50%;
+}
+
+.imagem-olho {
+    width: 110%;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.05s linear;
+}
+
+/* 📦 CONTAINER DE LOGIN */
+.container {
+    width: 100%;
+    max-width: 380px;
+    margin-top: clamp(70px, 16vh, 140px);
+    margin-right: 30px;
+    background: rgba(236, 239, 244, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 26px;
+    color: #1f1bbf;
+    padding: 24px 26px 20px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.mobile-brand {
+    display: none;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.mobile-brand h1 {
+    font-size: 28px;
+    color: #1f1bbf;
+}
+
+.mobile-brand p {
+    font-size: 12px;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.container form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.field-group {
+    margin-bottom: 16px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 15px;
+    text-align: left;
+    margin-left: 8px;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #3730a3;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 48px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    border: 2px solid transparent;
+    border-radius: 40px;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    outline: none;
+    font-size: 15px;
+    color: #1e293b;
+    padding: 0 46px 0 18px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-box input:focus {
+    border-color: #635bff;
+    box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.2);
+}
+
+.input-box > i,
+.toggle-pass {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #635bff;
+}
+
+.toggle-pass {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-feedback {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.35;
+}
+
+.form-feedback.erro {
+    color: #dc2626;
+}
+
+.form-feedback.sucesso {
+    color: #15803d;
+}
+
+.form-feedback.info {
+    color: #1d4ed8;
+}
+
+.login {
+    display: block;
+    margin: 6px auto 0;
+    width: 100%;
+    max-width: 180px;
+    height: 46px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    box-shadow: 0 6px 14px rgba(22, 163, 74, 0.3);
+}
+
+.login:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.45);
+    transform: translateY(-2px);
+}
+
+.login-links {
+    text-align: center;
+    margin-top: 14px;
+}
+
+.login-links a {
+    color: #3730a3;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}
+
+.demo-box {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(55, 48, 163, 0.25);
+    text-align: center;
+}
+
+.demo-box span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.demo-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-demo {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #635bff;
+    background: rgba(99, 91, 255, 0.1);
+    color: #3730a3;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-demo:hover {
+    background: #635bff;
+    color: #ffffff;
+}
+
+/* 🌀 ANIMAÇÕES DA CORUJA */
+.shake-animation {
+    animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both infinite;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0) rotate(-1deg); }
+    20%, 80% { transform: translate3d(2px, 0, 0) rotate(2deg); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0) rotate(-3deg); }
+    40%, 60% { transform: translate3d(4px, 0, 0) rotate(3deg); }
+}
+
+.dizzy-animation {
+    animation: dizzy 0.3s linear infinite;
+}
+
+@keyframes dizzy {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(5px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(5px) rotate(-360deg); }
+}
+
+@media (max-height: 680px) and (min-width: 961px) {
+    .container {
+        margin-top: 135px;
+        padding: 18px 22px 16px;
+    }
+
+    .field-group {
+        margin-bottom: 10px;
+    }
+
+    .input-box {
+        height: 42px;
+    }
+
+    .login {
+        height: 40px;
+    }
+
+    .demo-box {
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+}
+
+/* 📱 RESPONSIVIDADE */
+@media (max-width: 960px) {
+    body {
+        background: linear-gradient(135deg, #1b2cc1 0%, #2563eb 48%, #f8fafc 48%, #f8fafc 100%);
+        padding: 20px;
+    }
+
+    .login-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .coruja-container {
+        width: 210px;
+    }
+
+    .container {
+        margin-top: 0;
+        margin-right: 0;
+    }
+
+    .mobile-brand {
+        display: block;
+    }
+}

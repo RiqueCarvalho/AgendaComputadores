@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare - Agendamento da Sala</title>
+    <link rel="stylesheet" href="TelaFormulario.css">
+</head>
+
+<body>
+
+    <header class="topo-form">
+        <div class="logo-sp">
+            <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo de São Paulo">
+        </div>
+
+        <div class="header-centro">
+            <img src="imagens/IMG-20260422-WA0002(1).png" alt="Brasão Escola Estadual Profª Claudirene" class="logo-escola-img">
+            <h1>Agendamento da Sala de Informática</h1>
+        </div>
+
+        <button type="button" class="menu-icon" id="btnMenuForm" aria-label="Abrir menu">☰</button>
+    </header>
+
+    <div id="menuOverlay" class="menu-overlay"></div>
+    <nav id="menuLateral" class="menu-lateral">
+        <div class="menu-lateral-head">
+            <span>Menu</span>
+            <button type="button" id="btnFecharMenu" class="fechar-menu">✕</button>
+        </div>
+        <a href="index.html" id="linkHomeMenu">🏠 Menu Principal</a>
+        <a href="TelaCalendario.html">📅 Calendário</a>
+        <a href="TelaDetalheCalendario.html">🗓️ Agendar por Dia</a>
+        <a href="TelaSobre.html">ℹ️ Sobre a Sala</a>
+        <a href="TelaAviso.html">⚠️ Avisos</a>
+    </nav>
+
+    <main class="main-container">
+        <div class="form-card">
+            <form id="agendamentoForm">
+                <div class="form-grid">
+
+                    <div class="input-box">
+                        <label for="nomeCompleto">Nome completo do Professor</label>
+                        <input type="text" id="nomeCompleto" placeholder="Ex: Prof. Carlos Almeida" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="turma">Turma</label>
+                        <select id="turma" required>
+                            <option value="">Selecione a turma...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="dataReserva">Data da Reserva</label>
+                        <input type="date" id="dataReserva" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="horarioReserva">Horário / Aula</label>
+                        <select id="horarioReserva" required>
+                            <option value="">Selecione o horário...</option>
+                            <option value="1ª Aula (07:00 - 07:45)">1ª Aula (07:00 - 07:45)</option>
+                            <option value="2ª Aula (07:45 - 08:30)">2ª Aula (07:45 - 08:30)</option>
+                            <option value="3ª Aula (08:30 - 09:15)">3ª Aula (08:30 - 09:15)</option>
+                            <option value="4ª Aula (09:30 - 10:15)">4ª Aula (09:30 - 10:15)</option>
+                            <option value="5ª Aula (10:15 - 11:00)">5ª Aula (10:15 - 11:00)</option>
+                            <option value="6ª Aula (13:00 - 13:45)">6ª Aula (13:00 - 13:45)</option>
+                            <option value="7ª Aula (13:45 - 14:30)">7ª Aula (13:45 - 14:30)</option>
+                            <option value="8ª Aula (14:30 - 15:15)">8ª Aula (14:30 - 15:15)</option>
+                            <option value="9ª Aula (15:30 - 16:15)">9ª Aula (15:30 - 16:15)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="numeroAlunos">Número de Alunos</label>
+                        <input type="number" id="numeroAlunos" min="1" max="50" placeholder="Ex: 32" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="finalidadeUso">Finalidade de Uso</label>
+                        <input type="text" id="finalidadeUso" placeholder="Ex: Pesquisa, Prova Paulista, Programação" required>
+                    </div>
+
+                    <div class="input-box full-span">
+                        <label>Equipamentos Necessários</label>
+                        <div class="equipamentos-grid">
+                            <label class="equip-chip">
+                                <input type="checkbox" name="equipamentos" value="informatica" checked>
+                                <span class="dot-chip orange"></span> Sala de Informática (Desktops)
+                            </label>
+                            <label class="equip-chip">
+                                <input type="checkbox" name="equipamentos" value="notebook">
+                                <span class="dot-chip purple"></span> Notebooks / Chromebooks
+                            </label>
+                            <label class="equip-chip">
+                                <input type="checkbox" name="equipamentos" value="celulares">
+                                <span class="dot-chip green"></span> Celulares
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="btn-container">
+                    <a href="index.html" id="btnVoltarHome" class="btn-voltar">Voltar</a>
+                    <button type="submit" class="btn-enviar">Agendar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="educare-store.js"></script>
+    <script src="TelaFormulario.js"></script>
+</body>
+
+</html>

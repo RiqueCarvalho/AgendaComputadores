@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educare - Controle de Reservas</title>
+  <link rel="stylesheet" href="TelaControleReservas.css">
+</head>
+
+<body>
+
+  <!-- TOPO -->
+  <header class="topo">
+    <div class="azul-topo">
+      <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Logo Governo de São Paulo">
+    </div>
+
+    <div class="titulo">
+      <h2>Educare</h2>
+      <p>Sistema educacional de computadores — Controle de Reservas</p>
+    </div>
+  </header>
+
+  <!-- CONTAINER -->
+  <main class="container">
+
+    <div class="box">
+
+      <!-- BUSCA E AÇÕES -->
+      <div class="barra-topo">
+        <a href="TelaFormulario.html" class="btn-nova">+ Nova Reserva</a>
+
+        <div class="barra">
+          <select id="filtroStatus" aria-label="Filtrar por status">
+            <option value="">Todos os status</option>
+            <option value="Agendado">Agendado</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+          <input type="text" id="buscaReserva" placeholder="Buscar professor, turma ou data...">
+          <button type="button" id="btnBuscar" aria-label="Buscar">🔍</button>
+        </div>
+      </div>
+
+      <!-- TABELA -->
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Professor</th>
+              <th>Turma</th>
+              <th>Data</th>
+              <th>Horário</th>
+              <th>Recursos</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaReservasBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="rodape">
+      <button type="button" class="update" id="btnAtualizar">Atualizar</button>
+      <a href="TelaPrincipalAdm.html" class="btn-voltar">Voltar</a>
+    </div>
+
+  </main>
+
+  <!-- MODAL EDITAR RESERVA -->
+  <div id="modalEditarReserva" class="modal-backdrop" style="display:none;">
+    <div class="modal-box">
+      <h3>Editar Reserva</h3>
+      <form id="formEditarReserva">
+        <input type="hidden" id="editId">
+        <div class="modal-field">
+          <label for="editProfessor">Professor</label>
+          <input type="text" id="editProfessor" required>
+        </div>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label for="editTurma">Turma</label>
+            <input type="text" id="editTurma" required>
+          </div>
+          <div class="modal-field">
+            <label for="editData">Data</label>
+            <input type="date" id="editData" required>
+          </div>
+        </div>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label for="editHorario">Horário</label>
+            <input type="text" id="editHorario" required>
+          </div>
+          <div class="modal-field">
+            <label for="editStatus">Status</label>
+            <select id="editStatus">
+              <option value="Agendado">Agendado</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCancelarModal" class="btn-modal-cancel">Cancelar</button>
+          <button type="submit" class="btn-modal-save">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="educare-store.js"></script>
+  <script src="TelaControleReservas.js"></script>
+</body>
+
+</html>

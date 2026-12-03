@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educare - Gestão de Professores</title>
+  <link rel="stylesheet" href="TelaGerenciamento.css">
+</head>
+
+<body>
+
+  <!-- TOPO -->
+  <header class="topo">
+    <div class="azul">
+      <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Logo Governo de São Paulo">
+    </div>
+
+    <div class="titulo">
+      <h2>Educare</h2>
+      <p>Sistema educacional de computadores — Gestão de Professores</p>
+    </div>
+  </header>
+
+  <!-- CONTAINER -->
+  <main class="container">
+
+    <div class="box">
+
+      <!-- HEADER / FILTROS -->
+      <div class="header">
+        <button type="button" class="add">+ Adicionar Professor</button>
+
+        <div class="filtros">
+          <label for="selectPagina">Página:</label>
+          <select id="selectPagina">
+            <option value="1">1</option>
+          </select>
+
+          <input type="text" id="inputBuscaProf" placeholder="Buscar professor ou disciplina...">
+          <button type="button" id="btnBuscarProf" aria-label="Buscar">🔍</button>
+        </div>
+      </div>
+
+      <!-- TABELA -->
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Professor</th>
+              <th>Disciplina</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaProfessoresBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="rodape">
+      <button type="button" class="update">Atualizar</button>
+      <a href="TelaPrincipalAdm.html" class="btn-voltar">Voltar</a>
+    </div>
+
+  </main>
+
+  <script src="educare-store.js"></script>
+  <script src="TelaGerenciamento.js"></script>
+</body>
+
+</html>

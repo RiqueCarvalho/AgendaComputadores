@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="TelaLogin.css">
+    <title>Educare - Login</title>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+        <!-- Lado esquerdo: Coruja interativa -->
+        <div class="coruja-area">
+            <div class="coruja-container" id="coruja-trigger" title="Clique na coruja!">
+                <img src="imagens/coruja.png" class="coruja-img" alt="Mascote Coruja Educare">
+
+                <div class="olho olho-esq">
+                    <img src="imagens/olho.png" class="imagem-olho" alt="">
+                </div>
+
+                <div class="olho olho-dir">
+                    <img src="imagens/olho.png" class="imagem-olho" alt="">
+                </div>
+            </div>
+        </div>
+
+        <!-- Lado direito: Card de Login -->
+        <main class="container">
+            <div class="mobile-brand">
+                <h1>Educare</h1>
+                <p>Sistema educacional de computadores</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="field-group">
+                    <label for="rgInput">RG</label>
+                    <div class="input-box">
+                        <input id="rgInput" placeholder="Ex: 12.345.678-9" type="text" required autocomplete="username">
+                        <i class="bx bxs-user"></i>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="senhaInput">Senha</label>
+                    <div class="input-box">
+                        <input id="senhaInput" placeholder="Digite sua senha" type="password" required autocomplete="current-password">
+                        <button type="button" class="toggle-pass" id="togglePass" title="Mostrar ou ocultar senha" aria-label="Mostrar senha">
+                            <i class="bx bxs-lock-alt" id="lockIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="form-feedback" id="loginFeedback" aria-live="polite"></p>
+
+                <button type="submit" class="login">Acessar</button>
+
+                <div class="login-links">
+                    <a href="TelaCadastroUsuario.html">Criar nova conta</a>
+                </div>
+
+                <div class="demo-box">
+                    <span>Acesso rápido TCC:</span>
+                    <div class="demo-btns">
+                        <button type="button" class="btn-demo" id="demoProf">Professor</button>
+                        <button type="button" class="btn-demo" id="demoAdm">Administrador</button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="educare-store.js"></script>
+    <script>
+        const olhos = document.querySelectorAll('.olho');
+        const corujaContainer = document.getElementById('coruja-trigger');
+        const rgInput = document.getElementById('rgInput');
+        const senhaInput = document.getElementById('senhaInput');
+        const feedback = document.getElementById('loginFeedback');
+        const togglePass = document.getElementById('togglePass');
+        const lockIcon = document.getElementById('lockIcon');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let isDizzy = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!isDizzy) {
+                updateEyes(mouseX, mouseY);
+            }
+        });
+
+        function updateEyes(xPos, yPos) {
+            olhos.forEach(olho => {
+                const imagemOlho = olho.querySelector('.imagem-olho');
+                const rect = olho.getBoundingClientRect();
+                const olhoX = rect.left + rect.width / 2;
+                const olhoY = rect.top + rect.height / 2;
+                const angulo = Math.atan2(yPos - olhoY, xPos - olhoX);
+                const maxDist = rect.width * 0.16;
+                const x = Math.cos(angulo) * maxDist;
+                const y = Math.sin(angulo) * maxDist;
+                imagemOlho.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+            });
+        }
+
+        function ativarCorujaTonta() {
+            if (isDizzy) return;
+            isDizzy = true;
+            corujaContainer.classList.add('shake-animation');
+            olhos.forEach(olho => {
+                olho.querySelector('.imagem-olho').classList.add('dizzy-animation');
+            });
+            setTimeout(() => {
+                corujaContainer.classList.remove('shake-animation');
+                olhos.forEach(olho => {
+                    olho.querySelector('.imagem-olho').classList.remove('dizzy-animation');
+                });
+                isDizzy = false;
+                updateEyes(mouseX, mouseY);
+            }, 1400);
+        }
+
+        corujaContainer.addEventListener('click', ativarCorujaTonta);
+
+        togglePass.addEventListener('click', () => {
+            const mostrando = senhaInput.type === 'text';
+            senhaInput.type = mostrando ? 'password' : 'text';
+            lockIcon.className = mostrando ? 'bx bxs-lock-alt' : 'bx bxs-lock-open-alt';
+        });
+
+        document.getElementById('demoProf').addEventListener('click', () => {
+            rgInput.value = '12.345.678-9';
+            senhaInput.value = '123';
+            feedback.textContent = 'Dados de Professor preenchidos. Clique em Acessar.';
+            feedback.className = 'form-feedback info';
+        });
+
+        document.getElementById('demoAdm').addEventListener('click', () => {
+            rgInput.value = '00.000.000-0';
+            senhaInput.value = 'admin';
+            feedback.textContent = 'Dados de Administrador preenchidos. Clique em Acessar.';
+            feedback.className = 'form-feedback info';
+        });
+
+        function mostrarErro(msg) {
+            feedback.textContent = msg;
+            feedback.className = 'form-feedback erro';
+            ativarCorujaTonta();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const rg = rgInput.value.trim();
+            const senha = senhaInput.value;
+
+            if (!rg || !senha) {
+                mostrarErro('Preencha o RG e a senha para acessar.');
+                return;
+            }
+
+            // 1) Tenta autenticar no servidor Spring Boot se estiver rodando
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ rg, senha })
+                });
+                if (response.ok) {
+                    const resultado = await response.json();
+                    if (resultado.status === 'sucesso') {
+                        EducareStore.setSessao({ nome: rg, rg, cargo: resultado.cargo });
+                        window.location.href = resultado.redirect;
+                        return;
+                    }
+                }
+            } catch (_) {
+                // Servidor Java indisponível: segue com autenticação local
+            }
+
+            // 2) Fallback local (EducareStore) para funcionamento 100% offline/TCC
+            const usuarioLocal = EducareStore.autenticarLocal(rg, senha);
+            if (usuarioLocal) {
+                feedback.textContent = `Bem-vindo(a), ${usuarioLocal.nome}! Redirecionando...`;
+                feedback.className = 'form-feedback sucesso';
+                const destino = usuarioLocal.cargo === 'ADMIN' ? 'TelaPrincipalAdm.html' : 'index.html';
+                setTimeout(() => {
+                    window.location.href = destino;
+                }, 400);
+            } else {
+                mostrarErro('RG ou senha incorretos. Use os botões de acesso rápido ou crie uma conta.');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

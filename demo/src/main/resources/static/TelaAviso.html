@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare - Comunicados</title>
+    <link rel="stylesheet" href="TelaAviso.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <header class="curved-header">
+            <a href="index.html" id="btnVoltarHome" class="btn-voltar-header">← Voltar</a>
+
+            <div class="header-brand">
+                <img src="imagens/IMG-20260422-WA0002(1).png" alt="Brasão Escola Estadual Profª Claudirene" class="seal-img">
+                <h1>Comunicados</h1>
+            </div>
+
+            <div class="header-spacer"></div>
+        </header>
+
+        <main class="container">
+            <div id="avisosContainer" class="avisos-container"></div>
+        </main>
+
+        <footer class="aviso-footer">
+            <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo do Estado de São Paulo">
+        </footer>
+    </div>
+
+    <!-- Modal de imagem expandida -->
+    <div class="modal-imagem" id="modalImagem">
+        <span class="fechar-modal" onclick="fecharImagem()">✖</span>
+        <img id="imagemExpandida" alt="Imagem ampliada do comunicado">
+    </div>
+
+    <script src="educare-store.js"></script>
+    <script src="avisos.js"></script>
+
+</body>
+
+</html>

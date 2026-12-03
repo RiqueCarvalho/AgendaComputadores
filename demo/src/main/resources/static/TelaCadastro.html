@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare - Cadastro de Turmas</title>
+    <link rel="stylesheet" href="TelaCadastro.css">
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="topo-esq">
+            <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo de São Paulo" class="logo-sp">
+        </div>
+        <div class="topo-centro">
+            <img src="imagens/IMG-20260422-WA0002(1).png" alt="Brasão Escolar" class="logo-escola">
+            <h1>Cadastro de Turmas</h1>
+        </div>
+        <a href="index.html" id="btnVoltarHome" class="btn-voltar-topo">← Voltar ao Menu</a>
+    </header>
+
+    <main class="container">
+        <section class="card form-section">
+            <h2 id="formTitulo">Nova Turma</h2>
+            <form id="turmaForm" class="turma-form">
+                <input type="hidden" id="turmaId">
+
+                <div class="field">
+                    <label for="turmaNome">Nome da Turma</label>
+                    <input type="text" id="turmaNome" placeholder="Ex: 3ºDS, 2ºA" required>
+                </div>
+
+                <div class="field">
+                    <label for="turmaCurso">Curso / Série</label>
+                    <input type="text" id="turmaCurso" placeholder="Ex: Desenvolvimento de Sistemas" required>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="turmaTurno">Turno</label>
+                        <select id="turmaTurno" required>
+                            <option value="Manhã">Manhã</option>
+                            <option value="Tarde">Tarde</option>
+                            <option value="Noite">Noite</option>
+                            <option value="Integral">Integral</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="turmaAlunos">Qtd. de Alunos</label>
+                        <input type="number" id="turmaAlunos" min="1" max="60" value="32" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="btnCancelarEdicao" class="btn-cancelar" style="display:none;">Cancelar</button>
+                    <button type="submit" class="btn-salvar" id="btnSalvarTurma">Cadastrar Turma</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card list-section">
+            <div class="list-header">
+                <h2>Turmas Cadastradas</h2>
+                <input type="text" id="buscaTurma" placeholder="Filtrar turma...">
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Turma</th>
+                            <th>Curso / Série</th>
+                            <th>Turno</th>
+                            <th>Alunos</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaTurmasBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="educare-store.js"></script>
+    <script>
+        document.getElementById('btnVoltarHome').href = EducareStore.getHomeUrl();
+
+        const form = document.getElementById('turmaForm');
+        const turmaIdInput = document.getElementById('turmaId');
+        const turmaNomeInput = document.getElementById('turmaNome');
+        const turmaCursoInput = document.getElementById('turmaCurso');
+        const turmaTurnoInput = document.getElementById('turmaTurno');
+        const turmaAlunosInput = document.getElementById('turmaAlunos');
+        const formTitulo = document.getElementById('formTitulo');
+        const btnSalvar = document.getElementById('btnSalvarTurma');
+        const btnCancelar = document.getElementById('btnCancelarEdicao');
+        const buscaTurma = document.getElementById('buscaTurma');
+        const tbody = document.getElementById('tabelaTurmasBody');
+
+        function limparFormulario() {
+            turmaIdInput.value = '';
+            form.reset();
+            turmaAlunosInput.value = 32;
+            formTitulo.textContent = 'Nova Turma';
+            btnSalvar.textContent = 'Cadastrar Turma';
+            btnCancelar.style.display = 'none';
+        }
+
+        function renderTurmas() {
+            const termo = buscaTurma.value.trim().toLowerCase();
+            const turmas = EducareStore.getTurmas().filter(t =>
+                `${t.nome} ${t.curso} ${t.turno}`.toLowerCase().includes(termo)
+            );
+
+            if (!turmas.length) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:24px;">Nenhuma turma encontrada.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = turmas.map(t => `
+                <tr>
+                    <td><strong>${EducareStore.escapeHtml(t.nome)}</strong></td>
+                    <td>${EducareStore.escapeHtml(t.curso)}</td>
+                    <td><span class="badge-turno">${EducareStore.escapeHtml(t.turno)}</span></td>
+                    <td>${EducareStore.escapeHtml(t.alunos)}</td>
+                    <td>
+                        <div class="acoes">
+                            <button type="button" class="btn-edit" data-id="${t.id}" title="Editar">✏️</button>
+                            <button type="button" class="btn-del" data-id="${t.id}" title="Excluir">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            tbody.querySelectorAll('.btn-edit').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const turma = EducareStore.getTurmas().find(x => Number(x.id) === Number(btn.dataset.id));
+                    if (!turma) return;
+                    turmaIdInput.value = turma.id;
+                    turmaNomeInput.value = turma.nome;
+                    turmaCursoInput.value = turma.curso;
+                    turmaTurnoInput.value = turma.turno;
+                    turmaAlunosInput.value = turma.alunos;
+                    formTitulo.textContent = `Editar Turma: ${turma.nome}`;
+                    btnSalvar.textContent = 'Salvar Alterações';
+                    btnCancelar.style.display = 'inline-flex';
+                });
+            });
+
+            tbody.querySelectorAll('.btn-del').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!confirm('Deseja excluir esta turma?')) return;
+                    EducareStore.deleteTurma(Number(btn.dataset.id));
+                    EducareStore.showToast('Turma removida!');
+                    renderTurmas();
+                });
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = turmaIdInput.value;
+            const dados = {
+                nome: turmaNomeInput.value.trim(),
+                curso: turmaCursoInput.value.trim(),
+                turno: turmaTurnoInput.value,
+                alunos: turmaAlunosInput.value
+            };
+
+            if (!dados.nome || !dados.curso) {
+                EducareStore.showToast('Preencha nome e curso da turma.', 'erro');
+                return;
+            }
+
+            if (id) {
+                EducareStore.updateTurma(Number(id), dados);
+                EducareStore.showToast('Turma atualizada com sucesso!');
+            } else {
+                EducareStore.addTurma(dados);
+                EducareStore.showToast('Turma cadastrada com sucesso!');
+            }
+
+            limparFormulario();
+            renderTurmas();
+        });
+
+        btnCancelar.addEventListener('click', limparFormulario);
+        buscaTurma.addEventListener('input', renderTurmas);
+
+        renderTurmas();
+    </script>
+
+</body>
+
+</html>

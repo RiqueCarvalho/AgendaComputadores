@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educare - Comunicados ADM</title>
+    <link rel="stylesheet" href="TelaCadastroAvisos.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <header class="curved-header">
+            <a href="TelaPrincipalAdm.html" class="btn-voltar-header">← Voltar ao Painel</a>
+
+            <div class="header-brand">
+                <img src="imagens/IMG-20260422-WA0002(1).png" alt="Brasão Escola Estadual Profª Claudirene" class="seal-img">
+                <h1>Comunicados ADM</h1>
+            </div>
+
+            <a href="TelaAviso.html" class="btn-ver-avisos">Ver Mural →</a>
+        </header>
+
+        <main class="container">
+            <div class="avisos-container" id="avisosContainer">
+
+                <!-- Card adicionar -->
+                <div class="card adicionar-card" id="cardAdicionar">
+                    <h2>Adicionar comunicado</h2>
+
+                    <label class="file-label" for="imagemInput">Anexar imagem (opcional)</label>
+                    <label class="file-picker-btn" for="imagemInput">📷 Escolher imagem</label>
+                    <input type="file" id="imagemInput" accept="image/*" class="file-input-hidden">
+                    <span id="fileNameLabel" class="file-name-label">Nenhuma imagem selecionada</span>
+                    <img id="previewImagem" class="preview-img" alt="Pré-visualização" style="display:none;">
+
+                    <textarea id="textoInput" placeholder="Digite o comunicado..."></textarea>
+
+                    <button type="button" class="btn-adicionar" onclick="adicionarAviso()">Adicionar</button>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="aviso-footer">
+            <img src="imagens/São_Paulo_Government_Logo.svg.png" alt="Governo do Estado de São Paulo">
+        </footer>
+    </div>
+
+    <!-- Modal da imagem -->
+    <div class="modal-imagem" id="modalImagem">
+        <span class="fechar-modal" onclick="fecharImagem()">✖</span>
+        <img id="imagemExpandida" alt="Imagem ampliada">
+    </div>
+
+    <script src="educare-store.js"></script>
+    <script src="TelaCadastroAvisos.js"></script>
+
+</body>
+
+</html>
